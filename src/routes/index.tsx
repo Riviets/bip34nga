@@ -1,5 +1,5 @@
 import { createBrowserRouter } from "react-router";
-import HomePage from "../pages/home";
+import HomePage from "../pages/Home";
 import NotFoundPage from "../pages/NotFound";
 
 const router = createBrowserRouter([
