@@ -1,14 +1,7 @@
-import Footer from "../components/features/footer/Footer";
-import Header from "../components/features/header/Header";
+import PageWrapper from "../components/PageWrapper";
 
 const HomePage = () => {
-  return (
-    <div className="bg-zinc-700 flex flex-col min-h-screen">
-      <Header />
-      <div className="flex-1"></div>
-      <Footer />
-    </div>
-  );
+  return <PageWrapper>Test</PageWrapper>;
 };
 
 export default HomePage;

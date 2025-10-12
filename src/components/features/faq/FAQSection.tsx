@@ -1,0 +1,36 @@
+import * as Accordion from "@radix-ui/react-accordion";
+import { ChevronDown } from "lucide-react";
+import { faqItems } from "../../../constants/faq";
+
+const FAQSection = () => {
+  return (
+    <section className="py-16 px-4 text-white">
+      <div className="max-w-[900px] mx-auto space-y-8">
+        <h2 className="text-3xl font-bold text-center mb-8">
+          Frequently Asked Questions
+        </h2>
+        <Accordion.Root type="multiple" className="space-y-4">
+          {faqItems.map((item, index) => (
+            <Accordion.Item
+              key={index}
+              value={`item-${index}`}
+              className="border border-zinc-600 rounded-lg overflow-hidden"
+            >
+              <Accordion.Header className="flex">
+                <Accordion.Trigger className="flex justify-between items-center w-full px-4 py-3 bg-zinc-800 hover:bg-zinc-700 transition text-left">
+                  {item.question}
+                  <ChevronDown className="w-5 h-5 text-green-400 transition-transform duration-200 radix-state-open:rotate-180" />
+                </Accordion.Trigger>
+              </Accordion.Header>
+              <Accordion.Content className="px-4 py-3 bg-zinc-700 text-zinc-300">
+                {item.answer}
+              </Accordion.Content>
+            </Accordion.Item>
+          ))}
+        </Accordion.Root>
+      </div>
+    </section>
+  );
+};
+
+export default FAQSection;
