@@ -3,17 +3,11 @@ import { motion, AnimatePresence } from "framer-motion";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
+import { Link } from "react-router-dom";
 import Button from "../../ui/Button";
 import { authService } from "../../../services/api/authService";
 import PasswordInput from "../../ui/PasswordInput";
-
-const loginSchema = z.object({
-  email: z.string().email("Invalid email address"),
-  password: z
-    .string()
-    .min(6, "Password must be at least 6 characters long")
-    .max(20, "Password must be at most 20 characters long"),
-});
+import { loginSchema } from "../../../services/zod/schemas/loginSchema";
 
 type LoginFormData = z.infer<typeof loginSchema>;
 
@@ -33,13 +27,16 @@ const LoginForm = () => {
   const onSubmit = async (data: LoginFormData) => {
     setLoading(true);
 
-    const response = await authService.login({
-      Email: data.email,
-      Password: data.password,
-    });
-    console.log(response);
-
-    setLoading(false);
+    try {
+      await authService.login({
+        Email: data.email,
+        Password: data.password,
+      });
+    } catch (error) {
+      console.error("Login error:", error);
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -108,6 +105,16 @@ const LoginForm = () => {
           )}
         </Button>
       </div>
+
+      <p className="text-center text-zinc-400 text-sm">
+        Don't have an account?{" "}
+        <Link
+          to="/signup"
+          className="text-green-400 hover:text-green-300 transition-colors font-medium"
+        >
+          Sign up
+        </Link>
+      </p>
     </form>
   );
 };

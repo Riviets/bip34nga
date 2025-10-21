@@ -5,10 +5,26 @@ export interface LoginRequest {
   Password: string;
 }
 
+export interface SignupRequest {
+  Email: string;
+  Name: string;
+  Password: string;
+  ConfirmPassword: string;
+}
+
 export const authService = {
   login: async (credentials: LoginRequest) => {
     try {
       const response = await api.post("/api/account/login", credentials);
+      return response.data;
+    } catch (error) {
+      throw error;
+    }
+  },
+
+  signup: async (data: SignupRequest) => {
+    try {
+      const response = await api.post("/api/account/register", data);
       return response.data;
     } catch (error) {
       throw error;
