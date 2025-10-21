@@ -17,13 +17,16 @@ const FAQSection = () => {
               className="border border-zinc-600 rounded-lg overflow-hidden"
             >
               <Accordion.Header className="flex">
-                <Accordion.Trigger className="flex justify-between items-center w-full px-4 py-3 bg-zinc-800 hover:bg-zinc-700 transition text-left">
+                <Accordion.Trigger className="flex justify-between cursor-pointer items-center w-full px-4 py-3 bg-zinc-800 hover:bg-zinc-700 transition text-left group">
                   {item.question}
-                  <ChevronDown className="w-5 h-5 text-green-400 transition-transform duration-200 radix-state-open:rotate-180" />
+                  <ChevronDown className="w-5 h-5 text-green-400 transition-transform duration-300 group-data-[state=open]:rotate-180" />
                 </Accordion.Trigger>
               </Accordion.Header>
-              <Accordion.Content className="px-4 py-3 bg-zinc-700 text-zinc-300">
-                {item.answer}
+
+              <Accordion.Content className="overflow-hidden data-[state=open]:animate-slideDown data-[state=closed]:animate-slideUp">
+                <div className="px-4 py-3 bg-zinc-700 text-zinc-300">
+                  {item.answer}
+                </div>
               </Accordion.Content>
             </Accordion.Item>
           ))}

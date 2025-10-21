@@ -16,7 +16,7 @@ const AboutUsPage = () => {
           </section>
 
           <section className="grid grid-cols-1 md:grid-cols-3 gap-8 text-center cursor-default">
-            <div className="flex flex-col items-center gap-3 bg-zinc-800 p-6 rounded-lg hover:bg-zinc-700 transition">
+            <div className="flex flex-col items-center gap-3 bg-zinc-800 p-6 rounded-lg hover:bg-zinc-700 transition-color duration-300 ease-in-out">
               <Dice5 className="w-10 h-10 text-green-400" />
               <h3 className="text-xl font-semibold">Wide Selection</h3>
               <p className="text-zinc-400 text-sm">
@@ -24,7 +24,7 @@ const AboutUsPage = () => {
               </p>
             </div>
 
-            <div className="flex flex-col items-center gap-3 bg-zinc-800 p-6 rounded-lg hover:bg-zinc-700 transition">
+            <div className="flex flex-col items-center gap-3 bg-zinc-800 p-6 rounded-lg hover:bg-zinc-700 transition-color duration-300 ease-in-out">
               <Users className="w-10 h-10 text-green-400" />
               <h3 className="text-xl font-semibold">Community</h3>
               <p className="text-zinc-400 text-sm">
@@ -32,7 +32,7 @@ const AboutUsPage = () => {
               </p>
             </div>
 
-            <div className="flex flex-col items-center gap-3 bg-zinc-800 p-6 rounded-lg hover:bg-zinc-700 transition">
+            <div className="flex flex-col items-center gap-3 bg-zinc-800 p-6 rounded-lg hover:bg-zinc-700 transition-color duration-300 ease-in-out">
               <Star className="w-10 h-10 text-green-400" />
               <h3 className="text-xl font-semibold">Quality Service</h3>
               <p className="text-zinc-400 text-sm">

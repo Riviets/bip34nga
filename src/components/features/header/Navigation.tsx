@@ -15,7 +15,7 @@ const Navigation = () => {
         <li>
           <Link
             to="/cart"
-            className="size-10 flex items-center justify-center rounded-full border border-zinc-600 bg-zinc-700 hover:bg-zinc-600 transition-colors duration-200"
+            className="size-10 flex items-center justify-center rounded-full border border-zinc-600 bg-zinc-700 hover:bg-zinc-600 transition-all hover:scale-108 duration-300 ease-in-out"
           >
             <IconCart />
           </Link>
@@ -24,7 +24,7 @@ const Navigation = () => {
         <li>
           <Link
             to="/profile"
-            className="size-10 flex items-center justify-center rounded-full border border-zinc-600 bg-zinc-700 hover:bg-zinc-600 transition-colors duration-200"
+            className="size-10 flex items-center justify-center rounded-full border border-zinc-600 bg-zinc-700 hover:bg-zinc-600 transition-all hover:scale-108 duration-300 ease-in-out"
           >
             <IconProfile />
           </Link>
