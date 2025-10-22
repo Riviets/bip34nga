@@ -2,7 +2,7 @@ import api from "./api";
 
 export const userService = {
   async getAll() {
-    const response = await api.get("/product");
+    const response = await api.get("/user");
     return response.data;
   },
 };

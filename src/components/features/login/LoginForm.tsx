@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import Button from "../../ui/Button";
 import { authService } from "../../../services/api/authService";
 import PasswordInput from "../../ui/PasswordInput";
@@ -23,15 +23,18 @@ const LoginForm = () => {
   });
 
   const [loading, setLoading] = useState(false);
+  const navigate = useNavigate();
 
   const onSubmit = async (data: LoginFormData) => {
     setLoading(true);
 
     try {
-      await authService.login({
+      const res = await authService.login({
         Email: data.email,
         Password: data.password,
       });
+      localStorage.setItem("authToken", res.token);
+      navigate("/");
     } catch (error) {
       console.error("Login error:", error);
     } finally {
