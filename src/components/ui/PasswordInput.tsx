@@ -19,7 +19,7 @@ const PasswordInput = forwardRef<HTMLInputElement, PasswordInputProps>(
     return (
       <div className="relative">
         {label && (
-          <label className="block text-sm font-medium text-zinc-300 mb-2">
+          <label className="block text-sm font-medium text-gray-700 dark:text-zinc-300 mb-2">
             {label}
           </label>
         )}
@@ -28,17 +28,24 @@ const PasswordInput = forwardRef<HTMLInputElement, PasswordInputProps>(
           <input
             ref={ref}
             type={showPassword ? "text" : "password"}
-            className={`w-full px-4 py-2 pr-11 rounded-lg bg-zinc-800 text-white border placeholder-zinc-500
-              ${
-                error ? "border-red-500" : "border-zinc-700"
-              } focus:outline-none focus:ring-2 focus:ring-zinc-600 ${className}`}
+            className={`w-full px-4 py-2 pr-11 rounded-lg
+              bg-gray-50 dark:bg-zinc-800
+              text-gray-900 dark:text-white
+              border ${
+                error
+                  ? "border-red-500"
+                  : "border-gray-300 dark:border-zinc-700"
+              }
+              placeholder-gray-400 dark:placeholder-zinc-500
+              focus:outline-none focus:ring-2 focus:ring-green-400
+              ${className}`}
             {...props}
           />
 
           <button
             type="button"
             onClick={togglePasswordVisibility}
-            className="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-zinc-200 transition-colors focus:outline-none"
+            className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 dark:text-zinc-400 hover:text-gray-600 dark:hover:text-zinc-200 transition-colors focus:outline-none"
             aria-label={showPassword ? "Hide password" : "Show password"}
           >
             {showPassword ? (
@@ -53,7 +60,7 @@ const PasswordInput = forwardRef<HTMLInputElement, PasswordInputProps>(
           <AnimatePresence mode="wait">
             {error && (
               <motion.p
-                className="text-red-400 text-sm"
+                className="text-red-500 text-sm"
                 initial={{ opacity: 0, y: -4 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -4 }}

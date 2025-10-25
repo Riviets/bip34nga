@@ -20,13 +20,16 @@ const Button: React.FC<ButtonProps> = ({
       type={type}
       onClick={onClick}
       disabled={disabled}
-      className={`flex items-center justify-center px-8 py-2 rounded-full font-medium transition-all duration-300 ease-in-out
+      className={`
+        flex items-center justify-center px-8 py-2 rounded-full font-medium transition-all duration-300 ease-in-out
+        border 
         ${
           disabled
-            ? "bg-zinc-600 cursor-not-allowed text-zinc-400"
-            : "bg-zinc-700 hover:bg-zinc-600 text-white cursor-pointer"
+            ? "bg-gray-300 dark:bg-zinc-600 cursor-not-allowed text-gray-500 dark:text-zinc-400"
+            : "bg-gray-100 dark:bg-zinc-700 text-gray-900 dark:text-white hover:bg-gray-200 dark:hover:bg-zinc-600 cursor-pointer"
         } 
-        border border-zinc-600 ${className}`}
+        ${className}
+      `}
     >
       {children}
     </button>

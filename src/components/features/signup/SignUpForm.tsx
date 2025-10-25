@@ -8,10 +8,11 @@ import { useTranslation } from "react-i18next";
 import Button from "../../ui/Button";
 import PasswordInput from "../../ui/PasswordInput";
 import { authService } from "../../../services/api/authService";
-import { signupSchema } from "../../../services/zod/schemas/signUpScheme";
+import { getSignupSchema } from "../../../services/zod/schemas/signUpSchema";
 import LanguageSwitcher from "../i18n/LanguageSwitcher";
+import ThemeSwitcher from "../../ThemeSwithcer";
 
-type SignupFormData = z.infer<typeof signupSchema>;
+type SignupFormData = z.infer<ReturnType<typeof getSignupSchema>>;
 
 const SignupForm = () => {
   const { t } = useTranslation();
@@ -22,7 +23,7 @@ const SignupForm = () => {
     formState: { errors },
     trigger,
   } = useForm<SignupFormData>({
-    resolver: zodResolver(signupSchema),
+    resolver: zodResolver(getSignupSchema(t)),
     mode: "onChange",
   });
 
@@ -30,7 +31,6 @@ const SignupForm = () => {
 
   const onSubmit = async (data: SignupFormData) => {
     setLoading(true);
-
     try {
       await authService.signup({
         Email: data.email,
@@ -46,12 +46,23 @@ const SignupForm = () => {
     }
   };
 
+  const inputBaseClasses = `
+    w-full px-4 py-2 rounded-lg 
+    bg-gray-50 dark:bg-zinc-800 
+    text-gray-900 dark:text-white 
+    border ${
+      errors.name ? "border-red-500" : "border-gray-300 dark:border-zinc-700"
+    } 
+    placeholder-gray-400 dark:placeholder-zinc-500
+    focus:outline-none focus:ring-2 focus:ring-green-400
+  `;
+
   return (
     <form
       onSubmit={handleSubmit(onSubmit)}
-      className="bg-zinc-900 p-8 rounded-2xl w-full max-w-xl shadow-xl space-y-6 relative"
+      className="bg-gray-50 dark:bg-zinc-900 px-8 pb-3 pt-10 rounded-2xl w-full max-w-xl shadow-xl space-y-6 relative"
     >
-      <h2 className="text-2xl font-semibold text-center text-white mb-12">
+      <h2 className="text-2xl font-semibold text-center text-gray-900 dark:text-white mb-12">
         {t("signup.title")}
       </h2>
 
@@ -66,15 +77,13 @@ const SignupForm = () => {
                 trigger("name");
               }}
               placeholder={t("signup.name")}
-              className={`w-full px-4 py-2 rounded-lg bg-zinc-800 text-white border placeholder-zinc-500
-        ${errors.name ? "border-red-500" : "border-zinc-700"}
-        focus:outline-none focus:ring-2 focus:ring-zinc-600`}
+              className={inputBaseClasses}
             />
             <div className="h-5 mt-1">
               <AnimatePresence mode="wait">
                 {errors.name && (
                   <motion.p
-                    className="text-red-400 text-sm"
+                    className="text-red-500 text-sm"
                     initial={{ opacity: 0, y: -4 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -4 }}
@@ -96,15 +105,13 @@ const SignupForm = () => {
                 trigger("email");
               }}
               placeholder={t("signup.email")}
-              className={`w-full px-4 py-2 rounded-lg bg-zinc-800 text-white border placeholder-zinc-500
-        ${errors.email ? "border-red-500" : "border-zinc-700"}
-        focus:outline-none focus:ring-2 focus:ring-zinc-600`}
+              className={inputBaseClasses}
             />
             <div className="h-5 mt-1">
               <AnimatePresence mode="wait">
                 {errors.email && (
                   <motion.p
-                    className="text-red-400 text-sm"
+                    className="text-red-500 text-sm"
                     initial={{ opacity: 0, y: -4 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -4 }}
@@ -165,7 +172,7 @@ const SignupForm = () => {
         </Button>
       </div>
 
-      <p className="text-center text-zinc-400 text-sm">
+      <p className="text-center text-gray-600 dark:text-zinc-400 text-sm">
         {t("signup.alreadyHaveAccount")}{" "}
         <Link
           to="/login"
@@ -176,6 +183,9 @@ const SignupForm = () => {
       </p>
       <div className="absolute top-4 right-4">
         <LanguageSwitcher />
+      </div>
+      <div className="absolute top-4 left-4">
+        <ThemeSwitcher />
       </div>
     </form>
   );

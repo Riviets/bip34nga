@@ -8,7 +8,7 @@ interface PageWrapperProps {
 
 const PageWrapper: FC<PageWrapperProps> = ({ children }) => {
   return (
-    <div className="bg-zinc-800 flex flex-col min-h-screen text-white">
+    <div className="bg-zinc-200 dark:bg-zinc-800 flex flex-col min-h-screen text-white">
       <Header />
       <div className="flex-1">{children}</div>
       <Footer />

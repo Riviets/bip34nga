@@ -1,4 +1,4 @@
-import { Link } from "react-router";
+import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 
 const FooterInfo = () => {
@@ -6,14 +6,14 @@ const FooterInfo = () => {
 
   return (
     <div>
-      <h3 className="text-lg font-semibold text-white mb-4">
+      <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4 transition-colors duration-300">
         {t("footer.title")}
       </h3>
       <ul className="space-y-2">
         <li>
           <Link
             to="/about"
-            className="hover:text-green-400 transition-colors duration-300"
+            className="hover:text-green-500 dark:hover:text-green-400 transition-colors duration-300"
           >
             {t("footer.about")}
           </Link>
@@ -21,7 +21,7 @@ const FooterInfo = () => {
         <li>
           <Link
             to="/faq"
-            className="hover:text-green-400 transition-colors duration-300"
+            className="hover:text-green-500 dark:hover:text-green-400 transition-colors duration-300"
           >
             {t("footer.faq")}
           </Link>

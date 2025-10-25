@@ -76,5 +76,12 @@
   "profile": {
     "title": "Your Profile",
     "admin": "Admin"
+  },
+  "validation": {
+    "email": "Invalid email address",
+    "passwordMin": "Password must be at least 6 characters long",
+    "passwordMax": "Password must be at most 20 characters long",
+    "nameMin": "Name must be at least 2 characters long",
+    "passwordsDontMatch": "Passwords don't match"
   }
 }

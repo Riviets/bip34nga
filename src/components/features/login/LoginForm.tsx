@@ -8,10 +8,11 @@ import { useTranslation } from "react-i18next";
 import Button from "../../ui/Button";
 import { authService } from "../../../services/api/authService";
 import PasswordInput from "../../ui/PasswordInput";
-import { loginSchema } from "../../../services/zod/schemas/loginSchema";
+import { getLoginSchema } from "../../../services/zod/schemas/loginSchema";
 import LanguageSwitcher from "../i18n/LanguageSwitcher";
+import ThemeSwitcher from "../../ThemeSwithcer";
 
-type LoginFormData = z.infer<typeof loginSchema>;
+type LoginFormData = z.infer<ReturnType<typeof getLoginSchema>>;
 
 const LoginForm = () => {
   const { t } = useTranslation();
@@ -22,7 +23,7 @@ const LoginForm = () => {
     formState: { errors },
     trigger,
   } = useForm<LoginFormData>({
-    resolver: zodResolver(loginSchema),
+    resolver: zodResolver(getLoginSchema(t)),
     mode: "onChange",
   });
 
@@ -49,9 +50,9 @@ const LoginForm = () => {
   return (
     <form
       onSubmit={handleSubmit(onSubmit)}
-      className="bg-zinc-900 p-8 rounded-2xl w-full max-w-md shadow-xl space-y-6 relative"
+      className="bg-gray-100 dark:bg-zinc-900 px-8 pt-10 pb-3 rounded-2xl w-full max-w-md shadow-xl space-y-6 relative transition-colors duration-300"
     >
-      <h2 className="text-2xl font-semibold text-center text-white">
+      <h2 className="text-2xl font-semibold text-center text-gray-900 dark:text-white">
         {t("login.title")}
       </h2>
 
@@ -64,17 +65,24 @@ const LoginForm = () => {
             trigger("email");
           }}
           placeholder={t("login.email")}
-          className={`w-full px-4 py-2 rounded-lg bg-zinc-800 text-white border placeholder-zinc-500
-              ${
-                errors.email ? "border-red-500" : "border-zinc-700"
-              } focus:outline-none focus:ring-2 focus:ring-zinc-600`}
+          className={`w-full px-4 py-2 rounded-lg
+            bg-gray-50 dark:bg-zinc-800
+            text-gray-900 dark:text-white
+            border placeholder:text-gray-400 dark:placeholder:text-zinc-500
+            ${
+              errors.email
+                ? "border-red-500"
+                : "border-gray-300 dark:border-zinc-700"
+            }
+            focus:outline-none focus:ring-2 focus:ring-green-400
+          `}
         />
 
         <div className="h-5 mt-1">
           <AnimatePresence mode="wait">
             {errors.email && (
               <motion.p
-                className="text-red-400 text-sm"
+                className="text-red-500 text-sm"
                 initial={{ opacity: 0, y: -4 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -4 }}
@@ -95,10 +103,11 @@ const LoginForm = () => {
         }}
         placeholder={t("login.password")}
         error={errors.password?.message}
+        className="bg-gray-50 dark:bg-zinc-800 text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-zinc-500"
       />
 
       <div className="flex justify-center">
-        <Button type="submit" disabled={loading} className="w-full! min-h-11!">
+        <Button type="submit" disabled={loading} className="w-full min-h-11">
           {loading ? (
             <motion.span
               animate={{ rotate: 360 }}
@@ -107,7 +116,7 @@ const LoginForm = () => {
                 ease: "linear",
                 duration: 1,
               }}
-              className="border-2 border-t-transparent border-white rounded-full w-5 h-5"
+              className="border-2 border-t-transparent border-gray-900 dark:border-white rounded-full w-5 h-5"
             />
           ) : (
             t("login.logIn")
@@ -115,17 +124,21 @@ const LoginForm = () => {
         </Button>
       </div>
 
-      <p className="text-center text-zinc-400 text-sm">
+      <p className="text-center text-gray-600 dark:text-zinc-400 text-sm">
         {t("login.dontHaveAccount")}{" "}
         <Link
           to="/signup"
-          className="text-green-400 hover:text-green-300 transition-colors font-medium"
+          className="text-green-500 dark:text-green-400 hover:text-green-400 dark:hover:text-green-300 transition-colors font-medium"
         >
           {t("login.signUp")}
         </Link>
       </p>
+
       <div className="absolute top-4 right-4">
         <LanguageSwitcher />
+      </div>
+      <div className="absolute top-4 left-4">
+        <ThemeSwitcher />
       </div>
     </form>
   );

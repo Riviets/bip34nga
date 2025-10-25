@@ -15,8 +15,10 @@ const Socials = () => {
           target="_blank"
           rel="noopener noreferrer"
           className={cn(
-            "p-2 rounded-full bg-zinc-800 text-white transition-all duration-300",
-            "hover:bg-green-500/10 hover:text-green-400 hover:scale-105"
+            "p-2 rounded-full transition-all duration-300 border border-transparent",
+            "bg-gray-200 text-gray-900 hover:bg-green-500/10 hover:text-green-500",
+            "dark:bg-zinc-800 dark:text-white dark:hover:bg-green-500/10 dark:hover:text-green-400",
+            "hover:scale-105"
           )}
         >
           <Icon className="w-5 h-5" />
