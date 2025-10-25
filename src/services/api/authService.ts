@@ -10,6 +10,7 @@ export interface SignupRequest {
   Name: string;
   Password: string;
   ConfirmPassword: string;
+  ClientConfirmationUrl: string;
 }
 
 export const authService = {

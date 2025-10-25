@@ -33,6 +33,7 @@ const SignupForm = () => {
         Name: data.name,
         Password: data.password,
         ConfirmPassword: data.confirmPassword,
+        ClientConfirmationUrl: "http://localhost:5173/confirm-email",
       });
     } catch (error) {
       console.error("Signup error:", error);
