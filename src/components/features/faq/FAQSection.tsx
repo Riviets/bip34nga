@@ -1,13 +1,21 @@
 import * as Accordion from "@radix-ui/react-accordion";
 import { ChevronDown } from "lucide-react";
-import { faqItems } from "../../../constants/faq";
+import { useTranslation } from "react-i18next";
+import { faqItemIds } from "../../../constants/faq";
 
 const FAQSection = () => {
+  const { t } = useTranslation();
+
+  const faqItems = faqItemIds.map((id) => ({
+    question: t(`faq.${id}.question`),
+    answer: t(`faq.${id}.answer`),
+  }));
+
   return (
     <section className="py-16 px-4 text-white">
       <div className="max-w-[900px] mx-auto space-y-8">
         <h2 className="text-3xl font-bold text-center mb-8">
-          Frequently Asked Questions
+          {t("footer.faq")}
         </h2>
         <Accordion.Root type="multiple" className="space-y-4">
           {faqItems.map((item, index) => (

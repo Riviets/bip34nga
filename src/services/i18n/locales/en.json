@@ -1,0 +1,80 @@
+{
+  "footer": {
+    "title": "Information",
+    "about": "About Us",
+    "faq": "FAQ",
+    "contacts": "Contacts"
+  },
+  "login": {
+    "title": "Login",
+    "email": "Email",
+    "password": "Password",
+    "logIn": "Log In",
+    "dontHaveAccount": "Don't have an account?",
+    "signUp": "Sign up"
+  },
+  "signup": {
+    "title": "Sign Up",
+    "name": "Name",
+    "email": "Email",
+    "password": "Password",
+    "confirmPassword": "Confirm Password",
+    "signUp": "Sign Up",
+    "alreadyHaveAccount": "Already have an account?",
+    "logIn": "Log in"
+  },
+  "about": {
+    "title": "About Us",
+    "welcome": "Welcome to Board Games Store! We provide a wide selection of tabletop games for all ages and skill levels. From strategy games to family classics, we have something for everyone.",
+    "wideSelection": {
+      "title": "Wide Selection",
+      "description": "Explore hundreds of board games from all over the world."
+    },
+    "community": {
+      "title": "Community",
+      "description": "Join a community of players and enjoy friendly competitions."
+    },
+    "qualityService": {
+      "title": "Quality Service",
+      "description": "We offer fast shipping, easy returns, and top-notch customer support."
+    },
+    "mission": "Our mission is to make board games accessible and fun for everyone. Explore, play, and enjoy unforgettable moments with friends and family!"
+  },
+  "faq": {
+    "whatIs": {
+      "question": "What is Board Games Store?",
+      "answer": "We are a shop dedicated to board games of all types and levels. We provide a wide selection for families, friends, and strategy enthusiasts."
+    },
+    "shipInternationally": {
+      "question": "Do you ship internationally?",
+      "answer": "Yes! We ship worldwide. Shipping costs depend on the destination and are calculated at checkout."
+    },
+    "returnGame": {
+      "question": "Can I return a game if I don't like it?",
+      "answer": "Absolutely. We offer easy returns within 14 days of purchase. Please check our return policy for details."
+    },
+    "trackOrder": {
+      "question": "How can I track my order?",
+      "answer": "After your order is shipped, we provide a tracking number via email. You can use it to monitor your package online."
+    },
+    "discounts": {
+      "question": "Do you offer discounts or promotions?",
+      "answer": "Yes! We regularly run discounts, seasonal promotions, and loyalty rewards. Subscribe to our newsletter to stay updated."
+    },
+    "gamesNew": {
+      "question": "Are all games new and sealed?",
+      "answer": "Yes, all our board games are brand new, sealed, and come directly from authorized distributors."
+    },
+    "loyaltyProgram": {
+      "question": "Do you have a loyalty program?",
+      "answer": "Yes, we have a loyalty program that rewards points for every purchase. Points can be redeemed for discounts on future orders."
+    }
+  },
+  "search": {
+    "placeholder": "Search..."
+  },
+  "profile": {
+    "title": "Your Profile",
+    "admin": "Admin"
+  }
+}

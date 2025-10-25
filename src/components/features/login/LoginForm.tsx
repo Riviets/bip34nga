@@ -4,14 +4,18 @@ import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { Link, useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import Button from "../../ui/Button";
 import { authService } from "../../../services/api/authService";
 import PasswordInput from "../../ui/PasswordInput";
 import { loginSchema } from "../../../services/zod/schemas/loginSchema";
+import LanguageSwitcher from "../i18n/LanguageSwitcher";
 
 type LoginFormData = z.infer<typeof loginSchema>;
 
 const LoginForm = () => {
+  const { t } = useTranslation();
+
   const {
     register,
     handleSubmit,
@@ -45,9 +49,11 @@ const LoginForm = () => {
   return (
     <form
       onSubmit={handleSubmit(onSubmit)}
-      className="bg-zinc-900 p-8 rounded-2xl w-full max-w-md shadow-xl space-y-6"
+      className="bg-zinc-900 p-8 rounded-2xl w-full max-w-md shadow-xl space-y-6 relative"
     >
-      <h2 className="text-2xl font-semibold text-center text-white">Login</h2>
+      <h2 className="text-2xl font-semibold text-center text-white">
+        {t("login.title")}
+      </h2>
 
       <div className="relative">
         <input
@@ -57,7 +63,7 @@ const LoginForm = () => {
             register("email").onChange(e);
             trigger("email");
           }}
-          placeholder="Email"
+          placeholder={t("login.email")}
           className={`w-full px-4 py-2 rounded-lg bg-zinc-800 text-white border placeholder-zinc-500
               ${
                 errors.email ? "border-red-500" : "border-zinc-700"
@@ -87,7 +93,7 @@ const LoginForm = () => {
           register("password").onChange(e);
           trigger("password");
         }}
-        placeholder="Password"
+        placeholder={t("login.password")}
         error={errors.password?.message}
       />
 
@@ -104,20 +110,23 @@ const LoginForm = () => {
               className="border-2 border-t-transparent border-white rounded-full w-5 h-5"
             />
           ) : (
-            "Log In"
+            t("login.logIn")
           )}
         </Button>
       </div>
 
       <p className="text-center text-zinc-400 text-sm">
-        Don't have an account?{" "}
+        {t("login.dontHaveAccount")}{" "}
         <Link
           to="/signup"
           className="text-green-400 hover:text-green-300 transition-colors font-medium"
         >
-          Sign up
+          {t("login.signUp")}
         </Link>
       </p>
+      <div className="absolute top-4 right-4">
+        <LanguageSwitcher />
+      </div>
     </form>
   );
 };

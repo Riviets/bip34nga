@@ -4,14 +4,18 @@ import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { Link } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import Button from "../../ui/Button";
 import PasswordInput from "../../ui/PasswordInput";
 import { authService } from "../../../services/api/authService";
 import { signupSchema } from "../../../services/zod/schemas/signUpScheme";
+import LanguageSwitcher from "../i18n/LanguageSwitcher";
 
 type SignupFormData = z.infer<typeof signupSchema>;
 
 const SignupForm = () => {
+  const { t } = useTranslation();
+
   const {
     register,
     handleSubmit,
@@ -45,14 +49,13 @@ const SignupForm = () => {
   return (
     <form
       onSubmit={handleSubmit(onSubmit)}
-      className="bg-zinc-900 p-8 rounded-2xl w-full max-w-xl shadow-xl space-y-6"
+      className="bg-zinc-900 p-8 rounded-2xl w-full max-w-xl shadow-xl space-y-6 relative"
     >
       <h2 className="text-2xl font-semibold text-center text-white mb-12">
-        Sign Up
+        {t("signup.title")}
       </h2>
 
       <div className="flex gap-4 justify-center">
-        {/* Ліва колонка */}
         <div className="flex flex-col gap-7 flex-1">
           <div className="relative w-full">
             <input
@@ -62,7 +65,7 @@ const SignupForm = () => {
                 register("name").onChange(e);
                 trigger("name");
               }}
-              placeholder="Name"
+              placeholder={t("signup.name")}
               className={`w-full px-4 py-2 rounded-lg bg-zinc-800 text-white border placeholder-zinc-500
         ${errors.name ? "border-red-500" : "border-zinc-700"}
         focus:outline-none focus:ring-2 focus:ring-zinc-600`}
@@ -92,7 +95,7 @@ const SignupForm = () => {
                 register("email").onChange(e);
                 trigger("email");
               }}
-              placeholder="Email"
+              placeholder={t("signup.email")}
               className={`w-full px-4 py-2 rounded-lg bg-zinc-800 text-white border placeholder-zinc-500
         ${errors.email ? "border-red-500" : "border-zinc-700"}
         focus:outline-none focus:ring-2 focus:ring-zinc-600`}
@@ -115,7 +118,6 @@ const SignupForm = () => {
           </div>
         </div>
 
-        {/* Права колонка */}
         <div className="flex flex-col gap-7 flex-1">
           <PasswordInput
             {...register("password")}
@@ -123,7 +125,7 @@ const SignupForm = () => {
               register("password").onChange(e);
               trigger("password");
             }}
-            placeholder="Password"
+            placeholder={t("signup.password")}
             error={errors.password?.message}
             className="w-full"
           />
@@ -134,7 +136,7 @@ const SignupForm = () => {
               register("confirmPassword").onChange(e);
               trigger("confirmPassword");
             }}
-            placeholder="Confirm Password"
+            placeholder={t("signup.confirmPassword")}
             error={errors.confirmPassword?.message}
             className="w-full"
           />
@@ -158,20 +160,23 @@ const SignupForm = () => {
               className="border-2 border-t-transparent border-white rounded-full w-5 h-5"
             />
           ) : (
-            "Sign Up"
+            t("signup.signUp")
           )}
         </Button>
       </div>
 
       <p className="text-center text-zinc-400 text-sm">
-        Already have an account?{" "}
+        {t("signup.alreadyHaveAccount")}{" "}
         <Link
           to="/login"
           className="text-green-400 hover:text-green-300 transition-colors font-medium"
         >
-          Log in
+          {t("signup.logIn")}
         </Link>
       </p>
+      <div className="absolute top-4 right-4">
+        <LanguageSwitcher />
+      </div>
     </form>
   );
 };
