@@ -1,6 +1,6 @@
 import api from "./api";
 
-export const userService = {
+export const productService = {
   async getAll() {
     const response = await api.get("/product");
     return response.data;
