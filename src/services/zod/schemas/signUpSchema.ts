@@ -7,8 +7,11 @@ export const getSignupSchema = (t: (key: string) => string) =>
       email: z.string().email(t("validation.email")),
       password: z
         .string()
-        .min(6, t("validation.passwordMin"))
-        .max(20, t("validation.passwordMax")),
+        .min(8, t("validation.passwordMin"))
+        .regex(/[a-z]/, t("validation.passwordLowercase"))
+        .regex(/[A-Z]/, t("validation.passwordUppercase"))
+        .regex(/[0-9]/, t("validation.passwordNumber"))
+        .regex(/[^a-zA-Z0-9]/, t("validation.passwordSpecial")),
       confirmPassword: z.string(),
     })
     .refine((data) => data.password === data.confirmPassword, {

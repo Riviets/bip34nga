@@ -8,7 +8,7 @@ const Header = () => {
   return (
     <header className="bg-white dark:bg-zinc-900 w-full py-4">
       <div className="max-w-[1300px] mx-auto px-2.5 flex justify-between items-center">
-        <div className="flex items-center justify-between min-w-[190px]">
+        <div className="flex items-center justify-between min-w-[180px]">
           <Logo />
           <LanguageSwitcher />
           <ThemeSwitcher />

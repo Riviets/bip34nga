@@ -78,10 +78,23 @@
     "admin": "Admin"
   },
   "validation": {
-    "email": "Invalid email address",
-    "passwordMin": "Password must be at least 6 characters long",
-    "passwordMax": "Password must be at most 20 characters long",
-    "nameMin": "Name must be at least 2 characters long",
-    "passwordsDontMatch": "Passwords don't match"
+    "email": "Please enter a valid email address.",
+    "nameMin": "Name must be at least 2 characters.",
+    "passwordMin": "Password must be at least 8 characters.",
+    "passwordLowercase": "Password must include at least one lowercase letter.",
+    "passwordUppercase": "Password must include at least one uppercase letter.",
+    "passwordNumber": "Password must include at least one number.",
+    "passwordSpecial": "Password must include at least one special character (!@#$%^&* etc).",
+    "passwordsDontMatch": "Passwords do not match."
+  },
+  "home": {
+    "noResults": "No products found for your search."
+  },
+  "filters": {
+    "title": "Filters",
+    "category": "Category",
+    "price": "Price range",
+    "inStockOnly": "In stock only",
+    "apply": "Apply filters"
   }
 }

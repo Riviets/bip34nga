@@ -43,7 +43,7 @@ const LanguageSwitcher = () => {
                   : "hover:bg-gray-100 dark:hover:bg-zinc-700 text-gray-900 dark:text-white"
               }`}
           >
-            en
+            English
           </DropdownMenu.Item>
 
           <DropdownMenu.Item
@@ -55,7 +55,7 @@ const LanguageSwitcher = () => {
                   : "hover:bg-gray-100 dark:hover:bg-zinc-700 text-gray-900 dark:text-white"
               }`}
           >
-            ua
+            Українська
           </DropdownMenu.Item>
 
           <DropdownMenu.Arrow className="fill-white dark:fill-zinc-800" />

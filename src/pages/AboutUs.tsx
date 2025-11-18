@@ -1,9 +1,10 @@
 import PageWrapper from "../components/PageWrapper";
-import { Dice5, Users, Star } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { useAboutItems } from "../hooks/useAboutItems";
 
 const AboutUsPage = () => {
   const { t } = useTranslation();
+  const aboutItems = useAboutItems();
 
   return (
     <PageWrapper>
@@ -17,23 +18,7 @@ const AboutUsPage = () => {
           </section>
 
           <section className="grid grid-cols-1 md:grid-cols-3 gap-8 text-center cursor-default">
-            {[
-              {
-                Icon: Dice5,
-                title: t("about.wideSelection.title"),
-                desc: t("about.wideSelection.description"),
-              },
-              {
-                Icon: Users,
-                title: t("about.community.title"),
-                desc: t("about.community.description"),
-              },
-              {
-                Icon: Star,
-                title: t("about.qualityService.title"),
-                desc: t("about.qualityService.description"),
-              },
-            ].map(({ Icon, title, desc }, i) => (
+            {aboutItems.map(({ Icon, title, desc }, i) => (
               <div
                 key={i}
                 className="flex flex-col items-center gap-3 
