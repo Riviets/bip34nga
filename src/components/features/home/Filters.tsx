@@ -1,9 +1,24 @@
 import { motion } from "framer-motion";
 import { useTranslation } from "react-i18next";
 import { ChevronDown } from "lucide-react";
+import { useFiltersStore } from "../../../stores/filtersStore";
 
 const Filters = () => {
   const { t } = useTranslation();
+
+  const {
+    categories,
+    minPrice,
+    maxPrice,
+    inStockOnly,
+    setCategory,
+    setMinPrice,
+    setMaxPrice,
+    setInStockOnly,
+    resetFilters,
+  } = useFiltersStore();
+
+  const CATEGORY_OPTIONS = ["Strategy", "Family", "Party"];
 
   return (
     <motion.aside
@@ -32,12 +47,15 @@ const Filters = () => {
               className="text-gray-500 dark:text-zinc-400 transition-transform group-hover:rotate-180"
             />
           </div>
+
           <ul className="mt-3 space-y-2">
-            {["Strategy", "Family", "Party"].map((cat) => (
+            {CATEGORY_OPTIONS.map((cat) => (
               <li key={cat} className="flex items-center gap-2">
                 <input
                   type="checkbox"
                   id={cat}
+                  checked={categories.includes(cat)}
+                  onChange={(e) => setCategory(cat, e.target.checked)}
                   className="accent-green-500 cursor-pointer"
                 />
                 <label
@@ -55,16 +73,27 @@ const Filters = () => {
           <h4 className="text-base font-medium text-gray-800 dark:text-gray-100 mb-3">
             {t("filters.price")}
           </h4>
+
           <div className="flex items-center gap-3">
             <input
               type="number"
               placeholder="Min"
+              value={minPrice ?? ""}
+              onChange={(e) =>
+                setMinPrice(e.target.value ? Number(e.target.value) : null)
+              }
               className="w-full bg-gray-50 dark:bg-zinc-800 border border-gray-200 dark:border-zinc-700 rounded-md px-2 py-1 text-sm text-gray-700 dark:text-zinc-200 focus:outline-none focus:ring-2 focus:ring-green-500"
             />
+
             <span className="text-gray-500 dark:text-zinc-400">—</span>
+
             <input
               type="number"
               placeholder="Max"
+              value={maxPrice ?? ""}
+              onChange={(e) =>
+                setMaxPrice(e.target.value ? Number(e.target.value) : null)
+              }
               className="w-full bg-gray-50 dark:bg-zinc-800 border border-gray-200 dark:border-zinc-700 rounded-md px-2 py-1 text-sm text-gray-700 dark:text-zinc-200 focus:outline-none focus:ring-2 focus:ring-green-500"
             />
           </div>
@@ -72,15 +101,23 @@ const Filters = () => {
 
         <div>
           <label className="flex items-center gap-2 cursor-pointer">
-            <input type="checkbox" className="accent-green-500" />
+            <input
+              type="checkbox"
+              checked={inStockOnly}
+              onChange={(e) => setInStockOnly(e.target.checked)}
+              className="accent-green-500"
+            />
             <span className="text-sm text-gray-700 dark:text-zinc-300">
               {t("filters.inStockOnly")}
             </span>
           </label>
         </div>
 
-        <button className="mt-auto w-full bg-green-500 hover:bg-green-400 text-white font-medium py-2.5 rounded-lg transition-all duration-300">
-          {t("filters.apply")}
+        <button
+          onClick={resetFilters}
+          className="w-full bg-zinc-300 dark:bg-zinc-700 text-zinc-900 dark:text-white font-medium py-2.5 rounded-lg transition-all duration-300 hover:bg-zinc-400 dark:hover:bg-zinc-600"
+        >
+          {t("filters.reset")}
         </button>
       </div>
     </motion.aside>

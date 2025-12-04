@@ -95,6 +95,7 @@
     "category": "Category",
     "price": "Price range",
     "inStockOnly": "In stock only",
-    "apply": "Apply filters"
+    "apply": "Apply filters",
+    "reset": "Reset filters"
   }
 }

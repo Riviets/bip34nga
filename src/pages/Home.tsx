@@ -3,26 +3,54 @@ import PageWrapper from "../components/PageWrapper";
 import FiltersButton from "../components/features/home/FiltersButton";
 import { useSearchStore } from "../stores/searchStore";
 import ProductsGrid from "../components/features/home/ProductsGrid";
-import { useProducts } from "../hooks/useProducts";
+import { useFiltersStore } from "../stores/filtersStore";
+import { useQuery } from "@tanstack/react-query";
+import { productService } from "../services/api/productService";
 import type { Product } from "../types/product";
-import Filters from "../components/features/home/Filters";
 
 const HomePage = () => {
   const [showFilters, setShowFilters] = useState(false);
+
   const { searchQuery } = useSearchStore();
-  const { data, isLoading, isError } = useProducts();
+  const { categories, minPrice, maxPrice, inStockOnly } = useFiltersStore();
+
+  const { data, isLoading, isError } = useQuery({
+    queryKey: ["products-all"],
+    queryFn: productService.getAll,
+    staleTime: 1000 * 60,
+  });
+
+  const allProducts = data ?? [];
 
   const filteredProducts = useMemo(() => {
-    const allProducts = data?.products ?? [];
-    const query = searchQuery.trim().toLowerCase();
-    if (!query) return allProducts;
+    let items: Product[] = [...allProducts];
 
-    return allProducts.filter(
-      (product: Product) =>
-        product.name.toLowerCase().includes(query) ||
-        product.description?.toLowerCase().includes(query)
-    );
-  }, [searchQuery, data]);
+    const q = searchQuery.trim().toLowerCase();
+    if (q) {
+      items = items.filter(
+        (p) =>
+          p.name.toLowerCase().includes(q) ||
+          p.description?.toLowerCase().includes(q)
+      );
+    }
+
+    if (categories.length > 0) {
+      items = items.filter((p) => categories.includes(p.category ?? ""));
+    }
+
+    if (minPrice !== null) {
+      items = items.filter((p) => p.price >= minPrice);
+    }
+    if (maxPrice !== null) {
+      items = items.filter((p) => p.price <= maxPrice);
+    }
+
+    if (inStockOnly) {
+      items = items.filter((p) => p.stock > 0);
+    }
+
+    return items;
+  }, [allProducts, searchQuery, categories, minPrice, maxPrice, inStockOnly]);
 
   return (
     <PageWrapper>
@@ -34,20 +62,11 @@ const HomePage = () => {
               setShowFilters={setShowFilters}
             />
           </div>
-          {/* {isLoading ? (
-            <p className="text-center text-zinc-500 dark:text-zinc-400 py-10">
-              Loading...
-            </p>
-          ) : isError ? (
-            <p className="text-center text-red-500 py-10">
-              Failed to load products.
-            </p>
-          ) : ( */}
+
           <ProductsGrid
             showFilters={showFilters}
             filteredProducts={filteredProducts}
           />
-          {/* )} */}
         </div>
       </main>
     </PageWrapper>
