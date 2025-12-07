@@ -8,8 +8,8 @@ export interface Product {
   imageUrl?: string | null;
   bonusRate: number;
   maxBonusPaymentPercent: number;
-  createdAt: string;
-  updatedAt: string;
+  createdAt?: string;
+  updatedAt?: string;
 }
 
 export interface ProductSearchParams {

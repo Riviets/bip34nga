@@ -97,5 +97,15 @@
     "inStockOnly": "In stock only",
     "apply": "Apply filters",
     "reset": "Reset filters"
+  },
+  "cart": {
+    "title": "Your Cart",
+    "empty": "Your cart is empty.",
+    "price": "Price",
+    "total": "Total",
+    "checkout": "Checkout",
+    "checkoutModalTitle": "Checkout",
+    "checkoutPlaceholder": "The checkout modal will be implemented here.",
+    "close": "Close"
   }
 }
