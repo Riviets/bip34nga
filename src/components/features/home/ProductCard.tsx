@@ -1,16 +1,30 @@
 import type { Product } from "../../../types/product";
+import { Heart } from "lucide-react";
+import { useWishlistStore } from "../../../stores/wishlistStore";
 
 interface ProductCardProps {
   product: Product;
 }
 
 const ProductCard = ({ product }: ProductCardProps) => {
-  const { imageUrl, name, description, price } = product;
+  const { imageUrl, name, description, price, id } = product;
+
+  const { addItem, removeItem, isInWishlist } = useWishlistStore();
+  const inWishlist = isInWishlist(id);
+
+  const toggleWishlist = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    if (inWishlist) {
+      removeItem(id);
+    } else {
+      addItem(product);
+    }
+  };
 
   return (
     <div
       className="bg-white dark:bg-zinc-900 rounded-lg cursor-pointer hover:-translate-y-1 transition-transform duration-300 ease-in-out shadow-md hover:shadow-lg
-                 overflow-hidden w-full h-[350px] flex flex-col"
+                 overflow-hidden w-full h-[350px] flex flex-col relative"
     >
       <div className="h-48 w-full overflow-hidden bg-gray-100 dark:bg-zinc-800 shrink-0">
         <img
@@ -30,9 +44,26 @@ const ProductCard = ({ product }: ProductCardProps) => {
           {description || "No description available."}
         </p>
 
-        <p className="text-base font-medium text-green-600 dark:text-green-400 mt-3 pt-3 border-t border-gray-200 dark:border-zinc-800">
-          ${price.toFixed(2)}
-        </p>
+        <div className="flex justify-between items-center mt-3 pt-3 border-t border-gray-200 dark:border-zinc-800">
+          <p className="text-base font-medium text-green-600 dark:text-green-400">
+            ${price.toFixed(2)}
+          </p>
+
+          <button
+            onClick={toggleWishlist}
+            className="p-1 rounded-full cursor-pointer
+                       hover:scale-110 transition-transform duration-200"
+            aria-label={inWishlist ? "Remove from wishlist" : "Add to wishlist"}
+          >
+            <Heart
+              className={
+                inWishlist
+                  ? "w-6 h-6 text-yellow-500 fill-yellow-500"
+                  : "w-6 h-6 text-gray-500 dark:text-gray-300 hover:text-yellow-500"
+              }
+            />
+          </button>
+        </div>
       </div>
     </div>
   );

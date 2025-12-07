@@ -5,7 +5,7 @@ import { useTranslation } from "react-i18next";
 import { motion, AnimatePresence } from "framer-motion";
 import CartItem from "../components/features/cart/CartItem";
 import type { CartItemType } from "../types/cartItem";
-import { mockCartItems } from "../constants/mockCartItems";
+import { mockCartItems } from "../mocks/mockCartItems";
 
 const CartPage = () => {
   const [items, setItems] = useState<CartItemType[]>(mockCartItems);

@@ -8,6 +8,7 @@ import AdminPage from "../pages/Admin";
 import LoginPage from "../pages/Login";
 import SignupPage from "../pages/SignUp";
 import CartPage from "../pages/Cart";
+import WishlistPage from "../pages/Wishlist";
 
 const router = createBrowserRouter([
   {
@@ -41,6 +42,10 @@ const router = createBrowserRouter([
   {
     path: "/cart",
     element: <CartPage />,
+  },
+  {
+    path: "/wishlist",
+    element: <WishlistPage />,
   },
   {
     path: "*",

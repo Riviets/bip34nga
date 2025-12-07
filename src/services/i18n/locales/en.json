@@ -107,5 +107,10 @@
     "checkoutModalTitle": "Checkout",
     "checkoutPlaceholder": "The checkout modal will be implemented here.",
     "close": "Close"
+  },
+  "wishlist": {
+    "title": "Your Wishlist",
+    "subtitle": "All the items you saved for later",
+    "empty": "Your wishlist is empty"
   }
 }
