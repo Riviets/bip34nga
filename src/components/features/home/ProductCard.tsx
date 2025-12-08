@@ -1,6 +1,7 @@
 import type { Product } from "../../../types/product";
 import { Heart } from "lucide-react";
 import { useWishlistStore } from "../../../stores/wishlistStore";
+import { useNavigate } from "react-router-dom";
 
 interface ProductCardProps {
   product: Product;
@@ -8,21 +9,20 @@ interface ProductCardProps {
 
 const ProductCard = ({ product }: ProductCardProps) => {
   const { imageUrl, name, description, price, id } = product;
+  const navigate = useNavigate();
 
   const { addItem, removeItem, isInWishlist } = useWishlistStore();
   const inWishlist = isInWishlist(id);
 
   const toggleWishlist = (e: React.MouseEvent) => {
     e.stopPropagation();
-    if (inWishlist) {
-      removeItem(id);
-    } else {
-      addItem(product);
-    }
+    if (inWishlist) removeItem(id);
+    else addItem(product);
   };
 
   return (
     <div
+      onClick={() => navigate(`/product/${id}`)}
       className="bg-white dark:bg-zinc-900 rounded-lg cursor-pointer hover:-translate-y-1 transition-transform duration-300 ease-in-out shadow-md hover:shadow-lg
                  overflow-hidden w-full h-[350px] flex flex-col relative"
     >
@@ -51,9 +51,7 @@ const ProductCard = ({ product }: ProductCardProps) => {
 
           <button
             onClick={toggleWishlist}
-            className="p-1 rounded-full cursor-pointer
-                       hover:scale-110 transition-transform duration-200"
-            aria-label={inWishlist ? "Remove from wishlist" : "Add to wishlist"}
+            className="p-1 rounded-full cursor-pointer hover:scale-110 transition-transform duration-200"
           >
             <Heart
               className={

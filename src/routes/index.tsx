@@ -9,6 +9,7 @@ import LoginPage from "../pages/Login";
 import SignupPage from "../pages/SignUp";
 import CartPage from "../pages/Cart";
 import WishlistPage from "../pages/Wishlist";
+import ProductDetailsPage from "../pages/ProductDetailsPage";
 
 const router = createBrowserRouter([
   {
@@ -47,6 +48,11 @@ const router = createBrowserRouter([
     path: "/wishlist",
     element: <WishlistPage />,
   },
+  {
+    path: "/product/:id",
+    element: <ProductDetailsPage />,
+  },
+
   {
     path: "*",
     element: <NotFoundPage />,

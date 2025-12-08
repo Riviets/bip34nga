@@ -112,5 +112,28 @@
     "title": "Your Wishlist",
     "subtitle": "All the items you saved for later",
     "empty": "Your wishlist is empty"
+  },
+  "product": {
+    "notFound": "Product not found",
+    "category": "Category",
+    "bonusRate": "Bonus rate",
+    "maxBonus": "Max bonus payment",
+    "stock": "Stock",
+    "outOfStock": "Out of stock",
+    "addToCart": "Add to cart"
+  },
+  "comments": {
+    "title": "Comments",
+    "placeholder": "Leave your comment...",
+    "submit": "Submit",
+    "mockText": "Great product! I'm very satisfied with the purchase."
+  },
+  "report": {
+    "button": "Report product",
+    "title": "Submit a product report",
+    "placeholder": "Describe the issue...",
+    "cancel": "Cancel",
+    "submit": "Send report",
+    "sending": "Sending..."
   }
 }
