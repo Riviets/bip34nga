@@ -17,7 +17,7 @@ const LanguageSwitcher = () => {
     <DropdownMenu.Root>
       <DropdownMenu.Trigger asChild>
         <button
-          className="flex items-center gap-2 px-3 py-1.5 rounded-full
+          className="relative flex items-center gap-2 px-3 py-1.5 rounded-full
           bg-gray-200 text-gray-900 hover:bg-gray-300
           dark:bg-zinc-800 dark:text-white dark:hover:bg-zinc-700
           transition-colors duration-200 cursor-pointer border border-transparent dark:border-zinc-700"
@@ -31,7 +31,7 @@ const LanguageSwitcher = () => {
         <DropdownMenu.Content
           className="min-w-[120px] rounded-md shadow-lg p-2 space-y-1
           bg-white border border-gray-200
-          dark:bg-zinc-800 dark:border-zinc-700"
+          dark:bg-zinc-800 dark:border-zinc-700 z-50"
           sideOffset={8}
         >
           <DropdownMenu.Item

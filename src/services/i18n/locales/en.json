@@ -135,5 +135,11 @@
     "cancel": "Cancel",
     "submit": "Send report",
     "sending": "Sending..."
+  },
+  "chat": {
+    "title": "Chat with assistant",
+    "placeholder": "Describe the board game you want us to find...",
+    "send": "Send",
+    "sending": "Sending..."
   }
 }

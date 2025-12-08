@@ -13,7 +13,7 @@ const ProductsGrid = ({ showFilters, filteredProducts }: ProductsGridProps) => {
   const { t } = useTranslation();
   return (
     <div className="flex items-start relative">
-      <div className="sticky z-10 top-10">
+      <div className="sticky top-10">
         <AnimatePresence initial={false}>
           {showFilters && <Filters />}
         </AnimatePresence>

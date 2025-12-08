@@ -10,7 +10,7 @@ const FiltersButton = ({ showFilters, setShowFilters }: FiltersButtonProps) => {
   return (
     <button
       onClick={() => setShowFilters(!showFilters)}
-      className={`flex items-center justify-center w-12 h-12 rounded-full shadow-lg cursor-pointer
+      className={`flex items-center justify-center z-10 w-12 h-12 rounded-full shadow-lg cursor-pointer
                 transition-all duration-300 ease-in-out
                 ${
                   showFilters
