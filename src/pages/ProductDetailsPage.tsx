@@ -3,10 +3,10 @@ import PageWrapper from "../components/PageWrapper";
 import Title from "../components/ui/Title";
 import { productsMock } from "../mocks/productsMock";
 import { useState } from "react";
-import { Minus, Plus, ShoppingCart, Flag } from "lucide-react"; // Імпортуємо Flag
+import { Minus, Plus, ShoppingCart, Flag } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { CommentsSection } from "../components/features/comments/CommentsSection";
-import { ReportModal } from "../components/features/product/ReportModal";
+import ReportModal from "../components/features/product/ReportModal";
 
 const ProductDetailsPage = () => {
   const { t } = useTranslation();
@@ -17,8 +17,8 @@ const ProductDetailsPage = () => {
   const product = productsMock.find((p) => p.id === productId);
 
   // const { data: product, isLoading, isError } = useQuery({
-  //   queryKey: ["product", productId],
-  //   queryFn: () => productService.getById(productId),
+  //   queryKey: ["product", productId],
+  //   queryFn: () => productService.getById(productId),
   // });
 
   const [quantity, setQuantity] = useState(1);
@@ -161,18 +161,18 @@ const ProductDetailsPage = () => {
                   ? t("product.addToCart")
                   : t("product.outOfStock")}
               </button>
-
-              <ReportModal
-                isOpen={showReport}
-                onClose={() => setShowReport(false)}
-                productId={product.id}
-                userId={"123"}
-              />
             </div>
           </div>
           <CommentsSection />
         </div>
       </main>
+
+      <ReportModal
+        open={showReport}
+        onOpenChange={setShowReport}
+        productId={product.id}
+        userId={"123"}
+      />
     </PageWrapper>
   );
 };
