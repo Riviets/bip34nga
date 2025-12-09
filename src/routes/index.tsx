@@ -10,6 +10,7 @@ import SignupPage from "../pages/SignUp";
 import CartPage from "../pages/Cart";
 import WishlistPage from "../pages/Wishlist";
 import ProductDetailsPage from "../pages/ProductDetailsPage";
+import ProtectedRoute from "../components/ProtectedRoute";
 
 const router = createBrowserRouter([
   {
@@ -26,11 +27,19 @@ const router = createBrowserRouter([
   },
   {
     path: "/profile",
-    element: <ProfilePage />,
+    element: (
+      <ProtectedRoute>
+        <ProfilePage />
+      </ProtectedRoute>
+    ),
   },
   {
     path: "/admin/*",
-    element: <AdminPage />,
+    element: (
+      <ProtectedRoute>
+        <AdminPage />
+      </ProtectedRoute>
+    ),
   },
   {
     path: "/login",
@@ -42,17 +51,24 @@ const router = createBrowserRouter([
   },
   {
     path: "/cart",
-    element: <CartPage />,
+    element: (
+      <ProtectedRoute>
+        <CartPage />
+      </ProtectedRoute>
+    ),
   },
   {
     path: "/wishlist",
-    element: <WishlistPage />,
+    element: (
+      <ProtectedRoute>
+        <WishlistPage />
+      </ProtectedRoute>
+    ),
   },
   {
     path: "/product/:id",
     element: <ProductDetailsPage />,
   },
-
   {
     path: "*",
     element: <NotFoundPage />,

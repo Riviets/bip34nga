@@ -74,8 +74,9 @@
     "placeholder": "Search..."
   },
   "profile": {
-    "title": "Your Profile",
-    "admin": "Admin"
+    "title": "Profile",
+    "admin": "Admin Panel",
+    "logout": "Logout"
   },
   "validation": {
     "email": "Please enter a valid email address.",
