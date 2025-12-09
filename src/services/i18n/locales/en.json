@@ -121,13 +121,20 @@
     "maxBonus": "Max bonus payment",
     "stock": "Stock",
     "outOfStock": "Out of stock",
-    "addToCart": "Add to cart"
+    "addToCart": "Add to cart",
+    "noCategory": "Uncategorized",
+    "inStock": "In stock",
+    "total": "Total",
+    "quantity": "Quantity",
+    "bonusEarn": "Bonus earned",
+    "maxBonusPayment": "Maximum bonus payment"
   },
   "comments": {
     "title": "Comments",
     "placeholder": "Leave your comment...",
     "submit": "Submit",
-    "mockText": "Great product! I'm very satisfied with the purchase."
+    "mockText": "Great product! I'm very satisfied with the purchase.",
+    "noComments": "No comments yet. Be the first to comment!"
   },
   "report": {
     "button": "Report product",

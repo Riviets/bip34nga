@@ -20,6 +20,9 @@ const ProductCard = ({ product }: ProductCardProps) => {
     else addItem(product);
   };
 
+  const placeholderImage =
+    "https://placehold.co/400x400/e4e4e7/71717a?text=No+Image";
+
   return (
     <div
       onClick={() => navigate(`/product/${id}`)}
@@ -28,10 +31,14 @@ const ProductCard = ({ product }: ProductCardProps) => {
     >
       <div className="h-48 w-full overflow-hidden bg-gray-100 dark:bg-zinc-800 shrink-0">
         <img
-          src={imageUrl || "/placeholder.png"}
+          src={imageUrl || placeholderImage}
           alt={name}
           className="w-full h-full object-cover object-center"
           loading="lazy"
+          onError={(e) => {
+            const target = e.target as HTMLImageElement;
+            target.src = placeholderImage;
+          }}
         />
       </div>
 

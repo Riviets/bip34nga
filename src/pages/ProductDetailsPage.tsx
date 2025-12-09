@@ -2,7 +2,15 @@ import { useParams } from "react-router";
 import PageWrapper from "../components/PageWrapper";
 import Title from "../components/ui/Title";
 import { useState } from "react";
-import { Minus, Plus, ShoppingCart, Flag } from "lucide-react";
+import {
+  Minus,
+  Plus,
+  ShoppingCart,
+  Flag,
+  Star,
+  Gift,
+  Percent,
+} from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { CommentsSection } from "../components/features/comments/CommentsSection";
 import ReportModal from "../components/features/product/ReportModal";
@@ -41,19 +49,26 @@ const ProductDetailsPage = () => {
   if (isError || !product) {
     return (
       <PageWrapper>
-        <Title>{t("product.notFound")}</Title>
+        <div className="py-10 min-h-[100vh] bg-white dark:bg-zinc-800 flex items-center justify-center">
+          <Title>{t("product.notFound")}</Title>
+        </div>
       </PageWrapper>
     );
   }
 
-  const stock = product.stockQuantity || 0;
   const decrease = () => setQuantity((q) => Math.max(1, q - 1));
-  const increase = () => setQuantity((q) => Math.min(stock, q + 1));
+  const increase = () => setQuantity((q) => q + 1);
 
   const addToCart = () => {
-    if (stock === 0) return;
+    if (!product.isInStock) return;
     console.log("Added to cart:", product, "x", quantity);
   };
+
+  const bonusAmount = (
+    product.price *
+    quantity *
+    (product.bonusRate || 1)
+  ).toFixed(2);
 
   return (
     <PageWrapper>
@@ -74,99 +89,198 @@ const ProductDetailsPage = () => {
           >
             <Flag size={20} />
           </button>
+
           <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
             <div>
               <img
-                src={product.imageUrl || "/placeholder.png"}
+                src={
+                  product.imageUrl ||
+                  "https://placehold.co/600x600/e4e4e7/71717a?text=No+Image"
+                }
                 alt={product.name}
-                className="w-full rounded-xl shadow-lg object-cover"
+                className="w-full aspect-square rounded-xl shadow-lg object-cover bg-zinc-100 dark:bg-zinc-700"
               />
             </div>
 
             <div className="flex flex-col gap-6">
-              <Title>{product.name}</Title>
+              <div>
+                <Title>{product.name}</Title>
 
-              <p className="text-zinc-700 dark:text-zinc-300 text-lg">
-                {product.description}
+                <div className="mt-2 inline-flex items-center gap-2 px-3 py-1 rounded-full text-sm font-medium">
+                  <div
+                    className={`w-2 h-2 rounded-full ${
+                      product.isInStock ? "bg-green-500" : "bg-red-500"
+                    }`}
+                  />
+                  <span
+                    className={
+                      product.isInStock
+                        ? "text-green-600 dark:text-green-400"
+                        : "text-red-600 dark:text-red-400"
+                    }
+                  >
+                    {product.isInStock
+                      ? t("product.inStock")
+                      : t("product.outOfStock")}
+                  </span>
+                </div>
+              </div>
+
+              {product.rating! > 0 && (
+                <div className="flex items-center gap-2">
+                  <div className="flex items-center text-yellow-500">
+                    {[...Array(5)].map((_, i) => (
+                      <Star
+                        key={i}
+                        size={20}
+                        fill={i < product.rating! ? "currentColor" : "none"}
+                        className={
+                          i < product.rating!
+                            ? ""
+                            : "text-zinc-300 dark:text-zinc-600"
+                        }
+                      />
+                    ))}
+                  </div>
+                  <span className="text-sm text-zinc-600 dark:text-zinc-400">
+                    ({product.rating}/5)
+                  </span>
+                </div>
+              )}
+
+              <p className="text-zinc-700 dark:text-zinc-300 text-base leading-relaxed">
+                {product.description || t("product.noDescription")}
               </p>
 
-              <p className="text-3xl font-semibold text-zinc-900 dark:text-white">
-                ${product.price.toFixed(2)}
-              </p>
-
-              <div className="text-zinc-700 dark:text-zinc-400 space-y-1">
-                <p>
-                  <span className="font-medium">{t("product.category")}:</span>{" "}
-                  {product.categories.join(", ") || t("product.noCategory")}
-                </p>
-                <p>
-                  <span className="font-medium">{t("product.stock")}:</span>{" "}
-                  {stock > 0 ? stock : t("product.outOfStock")}
+              <div className="py-4 border-y border-zinc-200 dark:border-zinc-700">
+                <p className="text-4xl font-bold text-zinc-900 dark:text-white">
+                  ${product.price.toFixed(2)}
                 </p>
               </div>
 
-              {stock > 0 && (
-                <div className="flex items-center gap-4 mt-2">
-                  <button
-                    onClick={decrease}
-                    disabled={quantity <= 1}
-                    className={`
-                      p-2 rounded-md border
-                      border-zinc-300 dark:border-zinc-600
-                      transition
-                      ${
-                        quantity <= 1
-                          ? "opacity-40 cursor-not-allowed"
-                          : "cursor-pointer hover:bg-zinc-100 dark:hover:bg-zinc-700"
-                      }
-                      text-zinc-800 dark:text-white
-                    `}
-                  >
-                    <Minus size={18} />
-                  </button>
+              {product.categories && product.categories.length > 0 && (
+                <div>
+                  <p className="text-sm font-medium text-zinc-600 dark:text-zinc-400 mb-2">
+                    {t("product.categories")}:
+                  </p>
+                  <div className="flex flex-wrap gap-2">
+                    {product.categories.map((category, index) => (
+                      <span
+                        key={index}
+                        className="px-3 py-1 bg-zinc-100 dark:bg-zinc-700 text-zinc-700 dark:text-zinc-300 rounded-full text-sm"
+                      >
+                        {category}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              )}
 
-                  <span className="text-xl font-medium text-zinc-900 dark:text-white">
-                    {quantity}
-                  </span>
+              {(product.bonusRate! > 0 ||
+                product.maxBonusPaymentPercent! > 0) && (
+                <div className="bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-lg p-4 space-y-2">
+                  {product.bonusRate! > 0 && (
+                    <div className="flex items-center gap-2 text-green-700 dark:text-green-400">
+                      <Gift size={18} />
+                      <span className="text-sm font-medium">
+                        {t("product.bonusEarn")}:{" "}
+                        {(product.bonusRate! * 100).toFixed(0)}%
+                        {quantity > 0 && (
+                          <span className="ml-2 font-bold">
+                            (${bonusAmount} {t("product.forThisOrder")})
+                          </span>
+                        )}
+                      </span>
+                    </div>
+                  )}
+                  {product.maxBonusPaymentPercent! > 0 && (
+                    <div className="flex items-center gap-2 text-green-700 dark:text-green-400">
+                      <Percent size={18} />
+                      <span className="text-sm font-medium">
+                        {t("product.maxBonusPayment")}:{" "}
+                        {product.maxBonusPaymentPercent!.toFixed(0)}%
+                      </span>
+                    </div>
+                  )}
+                </div>
+              )}
 
-                  <button
-                    onClick={increase}
-                    disabled={quantity >= stock}
-                    className={`
-                      p-2 rounded-md border
-                      border-zinc-300 dark:border-zinc-600
-                      transition
-                      ${
-                        quantity >= stock
-                          ? "opacity-40 cursor-not-allowed"
-                          : "cursor-pointer hover:bg-zinc-100 dark:hover:bg-zinc-700"
-                      }
-                      text-zinc-800 dark:text-white
-                    `}
-                  >
-                    <Plus size={18} />
-                  </button>
+              {product.isInStock && (
+                <div>
+                  <p className="text-sm font-medium text-zinc-600 dark:text-zinc-400 mb-2">
+                    {t("product.quantity")}:
+                  </p>
+                  <div className="flex items-center gap-4">
+                    <button
+                      onClick={decrease}
+                      disabled={quantity <= 1}
+                      className={`
+                        p-2 rounded-md border
+                        border-zinc-300 dark:border-zinc-600
+                        transition
+                        ${
+                          quantity <= 1
+                            ? "opacity-40 cursor-not-allowed"
+                            : "cursor-pointer hover:bg-zinc-100 dark:hover:bg-zinc-700"
+                        }
+                        text-zinc-800 dark:text-white
+                      `}
+                    >
+                      <Minus size={18} />
+                    </button>
+
+                    <span className="text-xl font-medium text-zinc-900 dark:text-white min-w-[3rem] text-center">
+                      {quantity}
+                    </span>
+
+                    <button
+                      onClick={increase}
+                      className="
+                        p-2 rounded-md border
+                        border-zinc-300 dark:border-zinc-600
+                        transition
+                        cursor-pointer hover:bg-zinc-100 dark:hover:bg-zinc-700
+                        text-zinc-800 dark:text-white
+                      "
+                    >
+                      <Plus size={18} />
+                    </button>
+                  </div>
                 </div>
               )}
 
               <button
-                disabled={stock === 0}
+                disabled={!product.isInStock}
                 onClick={addToCart}
                 className={`
-                  w-full mt-4 py-2 
-                  rounded-md font-medium flex items-center justify-center gap-2
+                  w-full mt-4 py-3 
+                  rounded-lg font-semibold text-base
+                  flex items-center justify-center gap-2
                   transition 
                   text-white
                   ${
-                    stock > 0
-                      ? "bg-green-600 hover:bg-green-700 cursor-pointer"
+                    product.isInStock
+                      ? "bg-green-600 hover:bg-green-700 cursor-pointer shadow-md hover:shadow-lg"
                       : "bg-zinc-400 cursor-not-allowed"
                   }
                 `}
               >
                 <ShoppingCart size={20} />
-                {stock > 0 ? t("product.addToCart") : t("product.outOfStock")}
+                {product.isInStock
+                  ? t("product.addToCart")
+                  : t("product.outOfStock")}
               </button>
+
+              {product.isInStock && quantity > 1 && (
+                <div className="text-center pt-2 border-t border-zinc-200 dark:border-zinc-700">
+                  <p className="text-sm text-zinc-600 dark:text-zinc-400">
+                    {t("product.total")}:{" "}
+                    <span className="text-lg font-bold text-zinc-900 dark:text-white">
+                      ${(product.price * quantity).toFixed(2)}
+                    </span>
+                  </p>
+                </div>
+              )}
             </div>
           </div>
 
