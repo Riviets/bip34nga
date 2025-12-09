@@ -1,5 +1,5 @@
 import * as Dialog from "@radix-ui/react-dialog";
-import { X } from "lucide-react";
+import { X, Loader2 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
 interface ChatModalProps {
@@ -8,6 +8,7 @@ interface ChatModalProps {
   prompt: string;
   setPrompt: (value: string) => void;
   onSend: () => void;
+  isLoading?: boolean;
 }
 
 const ChatModal = ({
@@ -16,8 +17,16 @@ const ChatModal = ({
   prompt,
   setPrompt,
   onSend,
+  isLoading = false,
 }: ChatModalProps) => {
   const { t } = useTranslation();
+
+  const handleKeyDown = (e: React.KeyboardEvent) => {
+    if (e.key === "Enter" && !e.shiftKey) {
+      e.preventDefault();
+      onSend();
+    }
+  };
 
   return (
     <Dialog.Root open={open} onOpenChange={onOpenChange}>
@@ -47,9 +56,10 @@ const ChatModal = ({
             <Dialog.Close asChild>
               <button
                 aria-label="Close"
+                disabled={isLoading}
                 className="
                   text-zinc-800 dark:text-zinc-200 hover:text-red-500 
-                  transition-colors
+                  transition-colors disabled:opacity-50
                 "
               >
                 <X size={22} />
@@ -62,6 +72,7 @@ const ChatModal = ({
               w-full h-32 p-3 rounded-lg bg-zinc-200 dark:bg-zinc-800
               text-black dark:text-white resize-none border border-zinc-300 dark:border-zinc-600
               focus:outline-none focus:ring-2 focus:ring-blue-500
+              disabled:opacity-50 disabled:cursor-not-allowed
             "
             placeholder={t(
               "chat.placeholder",
@@ -69,16 +80,27 @@ const ChatModal = ({
             )}
             value={prompt}
             onChange={(e) => setPrompt(e.target.value)}
+            onKeyDown={handleKeyDown}
+            disabled={isLoading}
           />
 
           <button
             onClick={onSend}
+            disabled={isLoading || !prompt.trim()}
             className="
               mt-4 w-full bg-blue-600 hover:bg-blue-700 text-white py-2 rounded-lg
-              transition-colors cursor-pointer
+              transition-colors cursor-pointer flex items-center justify-center gap-2
+              disabled:opacity-50 disabled:cursor-not-allowed
             "
           >
-            {t("chat.send", "Send")}
+            {isLoading ? (
+              <>
+                <Loader2 size={18} className="animate-spin" />
+                {t("chat.searching", "Searching...")}
+              </>
+            ) : (
+              t("chat.send", "Send")
+            )}
           </button>
         </Dialog.Content>
       </Dialog.Portal>

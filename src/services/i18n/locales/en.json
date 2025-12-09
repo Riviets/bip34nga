@@ -127,7 +127,9 @@
     "total": "Total",
     "quantity": "Quantity",
     "bonusEarn": "Bonus earned",
-    "maxBonusPayment": "Maximum bonus payment"
+    "maxBonusPayment": "Maximum bonus payment",
+    "forThisOrder": "for this order",
+    "noDescription": "No description available"
   },
   "comments": {
     "title": "Comments",
@@ -149,5 +151,9 @@
     "placeholder": "Describe the board game you want us to find...",
     "send": "Send",
     "sending": "Sending..."
+  },
+  "common": {
+    "loading": "Loading...",
+    "error": "An error occurred. Please try again later."
   }
 }
