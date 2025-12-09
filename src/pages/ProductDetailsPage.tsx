@@ -1,12 +1,13 @@
 import { useParams } from "react-router";
 import PageWrapper from "../components/PageWrapper";
 import Title from "../components/ui/Title";
-import { productsMock } from "../mocks/productsMock";
 import { useState } from "react";
 import { Minus, Plus, ShoppingCart, Flag } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { CommentsSection } from "../components/features/comments/CommentsSection";
 import ReportModal from "../components/features/product/ReportModal";
+import { useQuery } from "@tanstack/react-query";
+import { productService } from "../services/api/productService";
 
 const ProductDetailsPage = () => {
   const { t } = useTranslation();
@@ -14,16 +15,30 @@ const ProductDetailsPage = () => {
   const productId = Number(id);
   const [showReport, setShowReport] = useState(false);
 
-  const product = productsMock.find((p) => p.id === productId);
-
-  // const { data: product, isLoading, isError } = useQuery({
-  //   queryKey: ["product", productId],
-  //   queryFn: () => productService.getById(productId),
-  // });
+  const {
+    data: product,
+    isLoading,
+    isError,
+  } = useQuery({
+    queryKey: ["product", productId],
+    queryFn: () => productService.getById(productId),
+  });
 
   const [quantity, setQuantity] = useState(1);
 
-  if (!product) {
+  if (isLoading) {
+    return (
+      <PageWrapper>
+        <div className="py-10 min-h-[100vh] bg-white dark:bg-zinc-800 flex items-center justify-center">
+          <p className="text-lg text-zinc-600 dark:text-zinc-400">
+            {t("common.loading")}...
+          </p>
+        </div>
+      </PageWrapper>
+    );
+  }
+
+  if (isError || !product) {
     return (
       <PageWrapper>
         <Title>{t("product.notFound")}</Title>
@@ -31,11 +46,12 @@ const ProductDetailsPage = () => {
     );
   }
 
+  const stock = product.stockQuantity || 0;
   const decrease = () => setQuantity((q) => Math.max(1, q - 1));
-  const increase = () => setQuantity((q) => Math.min(product.stock, q + 1));
+  const increase = () => setQuantity((q) => Math.min(stock, q + 1));
 
   const addToCart = () => {
-    if (product.stock === 0) return;
+    if (stock === 0) return;
     console.log("Added to cart:", product, "x", quantity);
   };
 
@@ -61,7 +77,7 @@ const ProductDetailsPage = () => {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
             <div>
               <img
-                src={product.imageUrl!}
+                src={product.imageUrl || "/placeholder.png"}
                 alt={product.name}
                 className="w-full rounded-xl shadow-lg object-cover"
               />
@@ -81,38 +97,30 @@ const ProductDetailsPage = () => {
               <div className="text-zinc-700 dark:text-zinc-400 space-y-1">
                 <p>
                   <span className="font-medium">{t("product.category")}:</span>{" "}
-                  {product.category}
-                </p>
-                <p>
-                  <span className="font-medium">{t("product.bonusRate")}:</span>{" "}
-                  {Math.round(product.bonusRate * 100)}%
-                </p>
-                <p>
-                  <span className="font-medium">{t("product.maxBonus")}:</span>{" "}
-                  {Math.round(product.maxBonusPaymentPercent * 100)}%
+                  {product.categories.join(", ") || t("product.noCategory")}
                 </p>
                 <p>
                   <span className="font-medium">{t("product.stock")}:</span>{" "}
-                  {product.stock > 0 ? product.stock : t("product.outOfStock")}
+                  {stock > 0 ? stock : t("product.outOfStock")}
                 </p>
               </div>
 
-              {product.stock > 0 && (
+              {stock > 0 && (
                 <div className="flex items-center gap-4 mt-2">
                   <button
                     onClick={decrease}
                     disabled={quantity <= 1}
                     className={`
-        p-2 rounded-md border
-        border-zinc-300 dark:border-zinc-600
-        transition
-        ${
-          quantity <= 1
-            ? "opacity-40 cursor-not-allowed"
-            : "cursor-pointer hover:bg-zinc-100 dark:hover:bg-zinc-700"
-        }
-        text-zinc-800 dark:text-white
-      `}
+                      p-2 rounded-md border
+                      border-zinc-300 dark:border-zinc-600
+                      transition
+                      ${
+                        quantity <= 1
+                          ? "opacity-40 cursor-not-allowed"
+                          : "cursor-pointer hover:bg-zinc-100 dark:hover:bg-zinc-700"
+                      }
+                      text-zinc-800 dark:text-white
+                    `}
                   >
                     <Minus size={18} />
                   </button>
@@ -123,18 +131,18 @@ const ProductDetailsPage = () => {
 
                   <button
                     onClick={increase}
-                    disabled={quantity >= product.stock}
+                    disabled={quantity >= stock}
                     className={`
-        p-2 rounded-md border
-        border-zinc-300 dark:border-zinc-600
-        transition
-        ${
-          quantity >= product.stock
-            ? "opacity-40 cursor-not-allowed"
-            : "cursor-pointer hover:bg-zinc-100 dark:hover:bg-zinc-700"
-        }
-        text-zinc-800 dark:text-white
-      `}
+                      p-2 rounded-md border
+                      border-zinc-300 dark:border-zinc-600
+                      transition
+                      ${
+                        quantity >= stock
+                          ? "opacity-40 cursor-not-allowed"
+                          : "cursor-pointer hover:bg-zinc-100 dark:hover:bg-zinc-700"
+                      }
+                      text-zinc-800 dark:text-white
+                    `}
                   >
                     <Plus size={18} />
                   </button>
@@ -142,28 +150,27 @@ const ProductDetailsPage = () => {
               )}
 
               <button
-                disabled={product.stock === 0}
+                disabled={stock === 0}
                 onClick={addToCart}
                 className={`
-                w-full mt-4 py-2 
-                rounded-md font-medium flex items-center justify-center gap-2
-                transition 
-                text-white
-                ${
-                  product.stock > 0
-                    ? "bg-green-600 hover:bg-green-700 cursor-pointer"
-                    : "bg-zinc-400 cursor-not-allowed"
-                }
-              `}
+                  w-full mt-4 py-2 
+                  rounded-md font-medium flex items-center justify-center gap-2
+                  transition 
+                  text-white
+                  ${
+                    stock > 0
+                      ? "bg-green-600 hover:bg-green-700 cursor-pointer"
+                      : "bg-zinc-400 cursor-not-allowed"
+                  }
+                `}
               >
                 <ShoppingCart size={20} />
-                {product.stock > 0
-                  ? t("product.addToCart")
-                  : t("product.outOfStock")}
+                {stock > 0 ? t("product.addToCart") : t("product.outOfStock")}
               </button>
             </div>
           </div>
-          <CommentsSection />
+
+          <CommentsSection productId={productId} />
         </div>
       </main>
 

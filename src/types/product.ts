@@ -1,29 +1,62 @@
 export interface Product {
   id: number;
   name: string;
-  description?: string | null;
+  categories: string[];
   price: number;
-  stock: number;
-  category?: string | null;
-  imageUrl?: string | null;
-  bonusRate: number;
-  maxBonusPaymentPercent: number;
-  createdAt?: string;
-  updatedAt?: string;
+  description: string;
+  stockQuantity: number;
+  imageUrl: string | null;
+  images?: ProductImage[];
+  bonusRate?: number;
+  maxBonusPaymentPercent?: number;
+  rating?: number;
+  isInStock?: boolean;
 }
 
-export interface ProductSearchParams {
-  text?: string;
-  category?: string;
-  minPrice?: number;
-  maxPrice?: number;
-  inStockOnly?: boolean;
-  sort?: string;
-  skip?: number;
-  take?: number;
+export interface ProductImage {
+  id: number;
+  url: string;
+  isMain: boolean;
 }
 
-export interface ProductSearchResponse {
-  products: Product[];
+export interface PagedResult<T> {
+  items: T[];
   totalCount: number;
+  pageNumber: number;
+  pageSize: number;
+}
+
+export interface ProductFilterDto {
+  SearchText?: string;
+  Category?: string;
+  MinPrice?: number;
+  MaxPrice?: number;
+  InStock?: boolean;
+  SortBy?: string;
+  PageNumber?: number;
+  PageSize?: number;
+}
+
+export interface CreateProductDto {
+  name: string;
+  categories: string[];
+  price: number;
+  description: string;
+  stockQuantity: number;
+}
+
+export interface UpdateProductDto {
+  name: string;
+  categories: string[];
+  price: number;
+  description: string;
+  inStockOnly?: boolean;
+}
+
+export interface SetDiscountDto {
+  discountPercent: number;
+}
+
+export interface ReorderImagesDto {
+  imageIds: number[];
 }
