@@ -75,8 +75,15 @@
   },
   "profile": {
     "title": "Profile",
+    "info": "Profile Information",
+    "username": "Username",
+    "email": "Email",
+    "bonus": "Bonus Balance",
+    "noAvatar": "No avatar",
+    "noAvatarBadge": "Default",
     "admin": "Admin Panel",
-    "logout": "Logout"
+    "logout": "Logout",
+    "loadError": "Failed to load profile data"
   },
   "validation": {
     "email": "Please enter a valid email address.",

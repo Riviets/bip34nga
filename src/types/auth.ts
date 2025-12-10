@@ -39,7 +39,8 @@ export interface RegisterResponse {
 
 export interface UserMe {
   id: string;
+  userName: string;
   email: string;
-  name: string;
-  role?: string;
+  bonusBalance: number;
+  avatarUrl: string | null;
 }
