@@ -25,7 +25,6 @@ const ProductDetailsPage = () => {
   const productId = Number(id);
   const [showReport, setShowReport] = useState(false);
 
-  // Отримуємо AI summary з navigation state
   const aiSummary = location.state?.aiSummary as string | undefined;
 
   const {
@@ -69,33 +68,15 @@ const ProductDetailsPage = () => {
     console.log("Added to cart:", product, "x", quantity);
   };
 
-  const bonusAmount = (
-    product.price *
-    quantity *
-    (product.bonusRate || 0)
-  ).toFixed(2);
+  const bonusRate = product.bonusRate ?? 0;
+  const maxBonusPayment = product.maxBonusPaymentPercent ?? 0;
+  const rating = product.rating ?? 0;
+  const bonusAmount = (product.price * quantity * bonusRate).toFixed(2);
 
   return (
     <PageWrapper>
       <main className="py-10 min-h-[100vh] bg-white dark:bg-zinc-800 transition-colors">
         <div className="max-w-[1200px] mx-auto px-4 relative">
-          <button
-            onClick={() => setShowReport(true)}
-            title={t("report.button")}
-            className="
-              absolute top-0 right-4 
-              w-10 h-10 p-2 
-              bg-red-600 text-white 
-              rounded-lg font-medium 
-              hover:bg-red-700 transition 
-              flex items-center justify-center 
-              shadow-lg z-10 
-            "
-          >
-            <Flag size={20} />
-          </button>
-
-          {/* AI Summary Banner */}
           {aiSummary && (
             <div className="mb-8 p-6 bg-gradient-to-r from-blue-50 to-purple-50 dark:from-blue-950/30 dark:to-purple-950/30 border-2 border-blue-200 dark:border-blue-800 rounded-xl shadow-lg">
               <div className="flex items-start gap-3">
@@ -115,7 +96,6 @@ const ProductDetailsPage = () => {
           )}
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
-            {/* Image Section */}
             <div>
               <img
                 src={
@@ -127,12 +107,25 @@ const ProductDetailsPage = () => {
               />
             </div>
 
-            {/* Product Info Section */}
-            <div className="flex flex-col gap-6">
+            <div className="relative flex flex-col gap-6">
+              <button
+                onClick={() => setShowReport(true)}
+                title={t("report.button")}
+                className="
+              absolute top-0 right-4 
+              w-10 h-10 p-2 
+              bg-red-600 text-white 
+              rounded-lg font-medium 
+              hover:bg-red-700 transition 
+              flex items-center justify-center 
+              shadow-lg z-10 
+            "
+              >
+                <Flag size={20} />
+              </button>
               <div>
                 <Title>{product.name}</Title>
 
-                {/* Stock Status Badge */}
                 <div className="mt-2 inline-flex items-center gap-2 px-3 py-1 rounded-full text-sm font-medium">
                   <div
                     className={`w-2 h-2 rounded-full ${
@@ -153,42 +146,36 @@ const ProductDetailsPage = () => {
                 </div>
               </div>
 
-              {/* Rating */}
-              {product.rating && product.rating > 0 && (
+              {rating > 0 && (
                 <div className="flex items-center gap-2">
                   <div className="flex items-center text-yellow-500">
                     {[...Array(5)].map((_, i) => (
                       <Star
                         key={i}
                         size={20}
-                        fill={i < product.rating! ? "currentColor" : "none"}
+                        fill={i < rating ? "currentColor" : "none"}
                         className={
-                          i < product.rating!
-                            ? ""
-                            : "text-zinc-300 dark:text-zinc-600"
+                          i < rating ? "" : "text-zinc-300 dark:text-zinc-600"
                         }
                       />
                     ))}
                   </div>
                   <span className="text-sm text-zinc-600 dark:text-zinc-400">
-                    ({product.rating}/5)
+                    ({rating}/5)
                   </span>
                 </div>
               )}
 
-              {/* Description */}
               <p className="text-zinc-700 dark:text-zinc-300 text-base leading-relaxed">
                 {product.description || t("product.noDescription")}
               </p>
 
-              {/* Price */}
               <div className="py-4 border-y border-zinc-200 dark:border-zinc-700">
                 <p className="text-4xl font-bold text-zinc-900 dark:text-white">
                   ${product.price.toFixed(2)}
                 </p>
               </div>
 
-              {/* Categories */}
               {product.categories && product.categories.length > 0 && (
                 <div>
                   <p className="text-sm font-medium text-zinc-600 dark:text-zinc-400 mb-2">
@@ -207,17 +194,14 @@ const ProductDetailsPage = () => {
                 </div>
               )}
 
-              {/* Bonus Information */}
-              {((product.bonusRate && product.bonusRate > 0) ||
-                (product.maxBonusPaymentPercent &&
-                  product.maxBonusPaymentPercent > 0)) && (
+              {(bonusRate > 0 || maxBonusPayment > 0) && (
                 <div className="bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-lg p-4 space-y-2">
-                  {product.bonusRate && product.bonusRate > 0 && (
+                  {bonusRate > 0 && (
                     <div className="flex items-center gap-2 text-green-700 dark:text-green-400">
                       <Gift size={18} />
                       <span className="text-sm font-medium">
-                        {t("product.bonusEarn")}:{" "}
-                        {(product.bonusRate * 100).toFixed(0)}%
+                        {t("product.bonusEarn")}: {(bonusRate * 100).toFixed(0)}
+                        %
                         {quantity > 0 && (
                           <span className="ml-2 font-bold">
                             (${bonusAmount} {t("product.forThisOrder")})
@@ -226,20 +210,18 @@ const ProductDetailsPage = () => {
                       </span>
                     </div>
                   )}
-                  {product.maxBonusPaymentPercent &&
-                    product.maxBonusPaymentPercent > 0 && (
-                      <div className="flex items-center gap-2 text-green-700 dark:text-green-400">
-                        <Percent size={18} />
-                        <span className="text-sm font-medium">
-                          {t("product.maxBonusPayment")}:{" "}
-                          {product.maxBonusPaymentPercent.toFixed(0)}%
-                        </span>
-                      </div>
-                    )}
+                  {maxBonusPayment > 0 && (
+                    <div className="flex items-center gap-2 text-green-700 dark:text-green-400">
+                      <Percent size={18} />
+                      <span className="text-sm font-medium">
+                        {t("product.maxBonusPayment")}:{" "}
+                        {maxBonusPayment.toFixed(0)}%
+                      </span>
+                    </div>
+                  )}
                 </div>
               )}
 
-              {/* Quantity Selector */}
               {product.isInStock && (
                 <div>
                   <p className="text-sm font-medium text-zinc-600 dark:text-zinc-400 mb-2">
@@ -284,7 +266,6 @@ const ProductDetailsPage = () => {
                 </div>
               )}
 
-              {/* Add to Cart Button */}
               <button
                 disabled={!product.isInStock}
                 onClick={addToCart}
@@ -307,7 +288,6 @@ const ProductDetailsPage = () => {
                   : t("product.outOfStock")}
               </button>
 
-              {/* Total Price */}
               {product.isInStock && quantity > 1 && (
                 <div className="text-center pt-2 border-t border-zinc-200 dark:border-zinc-700">
                   <p className="text-sm text-zinc-600 dark:text-zinc-400">

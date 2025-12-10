@@ -12,10 +12,10 @@ export interface AiSearchRequest {
   filters?: AiSearchFilters;
 }
 
-export interface AiSearchProduct {
+export interface AiSearchResult {
   product: Product;
   score: number;
   summary_text: string;
 }
 
-export type AiSearchResponse = AiSearchProduct[];
+export type AiSearchResponse = AiSearchResult;

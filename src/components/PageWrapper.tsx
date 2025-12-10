@@ -20,12 +20,12 @@ const PageWrapper: FC<PageWrapperProps> = ({ children }) => {
   const searchMutation = useMutation({
     mutationFn: (query: string) => aiService.search({ query }),
     onSuccess: (data) => {
-      if (data && data.length > 0) {
-        const firstResult = data[0];
-        navigate(`/product/${firstResult.product.id}`, {
-          state: { aiSummary: firstResult.summary_text },
+      if (data && data.product && data.product.id) {
+        navigate(`/product/${data.product.id}`, {
+          state: { aiSummary: data.summary_text },
         });
         setChatOpen(false);
+        setPrompt("");
       }
     },
     onError: (error) => {
@@ -37,7 +37,6 @@ const PageWrapper: FC<PageWrapperProps> = ({ children }) => {
   const handleSend = () => {
     if (!prompt.trim()) return;
     searchMutation.mutate(prompt);
-    setPrompt("");
   };
 
   return (
