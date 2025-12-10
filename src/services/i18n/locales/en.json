@@ -136,7 +136,8 @@
     "bonusEarn": "Bonus earned",
     "maxBonusPayment": "Maximum bonus payment",
     "forThisOrder": "for this order",
-    "noDescription": "No description available"
+    "noDescription": "No description available",
+    "similarProducts": "Similar Products"
   },
   "comments": {
     "title": "Comments",
@@ -162,5 +163,8 @@
   "common": {
     "loading": "Loading...",
     "error": "An error occurred. Please try again later."
+  },
+  "errors": {
+    "noProducts": "Error loading products"
   }
 }

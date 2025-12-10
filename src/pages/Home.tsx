@@ -7,10 +7,11 @@ import ProductsGrid from "../components/features/home/ProductsGrid";
 import { useFiltersStore } from "../stores/filtersStore";
 import { productService } from "../services/api/productService";
 import type { ProductFilterDto } from "../types/product";
+import { useTranslation } from "react-i18next";
 
 const HomePage = () => {
   const [showFilters, setShowFilters] = useState(false);
-
+  const { t } = useTranslation();
   const { searchQuery } = useSearchStore();
   const { categories, minPrice, maxPrice, inStockOnly } = useFiltersStore();
 
@@ -45,7 +46,7 @@ const HomePage = () => {
 
           <div className="-mr-10 ml-10">
             {isError ? (
-              <div className="text-red-500">Помилка завантаження товарів</div>
+              <div className="text-red-500">{t("errors.noProducts")}</div>
             ) : (
               <ProductsGrid
                 showFilters={showFilters}
