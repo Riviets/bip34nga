@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
 import PageWrapper from "../components/PageWrapper";
 import FiltersButton from "../components/features/home/FiltersButton";
@@ -15,14 +15,14 @@ const HomePage = () => {
   const { searchQuery } = useSearchStore();
   const { categories, minPrice, maxPrice, inStockOnly } = useFiltersStore();
 
+  // Не передаємо SearchText в API, щоб отримати всі продукти
   const filterParams: ProductFilterDto = {
-    SearchText: searchQuery || undefined,
     Category: categories.length > 0 ? categories[0] : undefined,
     MinPrice: minPrice ?? undefined,
     MaxPrice: maxPrice ?? undefined,
     InStock: inStockOnly ? true : undefined,
     PageNumber: 1,
-    PageSize: 20,
+    PageSize: 100, // Збільшуємо розмір для локального пошуку
   };
 
   const { data, isLoading, isError } = useQuery({
@@ -31,7 +31,20 @@ const HomePage = () => {
     staleTime: 1000 * 60,
   });
 
-  const products = data ?? [];
+  // Локальна фільтрація по назві
+  const filteredProducts = useMemo(() => {
+    if (!data) return [];
+
+    if (!searchQuery.trim()) {
+      return data;
+    }
+
+    const searchLower = searchQuery.toLowerCase().trim();
+
+    return data.filter((product) =>
+      product.name.toLowerCase().includes(searchLower)
+    );
+  }, [data, searchQuery]);
 
   return (
     <PageWrapper>
@@ -50,7 +63,7 @@ const HomePage = () => {
             ) : (
               <ProductsGrid
                 showFilters={showFilters}
-                filteredProducts={products}
+                filteredProducts={filteredProducts}
                 isLoading={isLoading}
               />
             )}

@@ -137,7 +137,8 @@
     "maxBonusPayment": "Максимальна оплата бонусами",
     "forThisOrder": "за це замовлення",
     "noDescription": "Опис відсутній",
-    "similarProducts": "Схожі товари"
+    "similarProducts": "Схожі товари",
+    "categories": "Категорії"
   },
   "comments": {
     "title": "Коментарі",
