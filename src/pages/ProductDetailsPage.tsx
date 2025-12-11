@@ -5,8 +5,9 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { CommentsSection } from "../components/features/comments/CommentsSection";
 import ReportModal from "../components/features/product/ReportModal";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { productService } from "../services/api/productService";
+import { cartService } from "../services/api/cartService";
 import { ProductInfo } from "../components/features/product/ProductInfo";
 import { ProductActions } from "../components/features/product/ProductActions";
 import { SimilarProducts } from "../components/features/product/SimilarProducts";
@@ -19,6 +20,7 @@ const ProductDetailsPage = () => {
   const productId = Number(id);
   const [showReport, setShowReport] = useState(false);
   const [quantity, setQuantity] = useState(1);
+  const queryClient = useQueryClient();
 
   const aiSummary = location.state?.aiSummary as string | undefined;
 
@@ -29,6 +31,15 @@ const ProductDetailsPage = () => {
   } = useQuery({
     queryKey: ["product", productId],
     queryFn: () => productService.getById(productId),
+  });
+
+  const addToCartMutation = useMutation({
+    mutationFn: (data: { productId: number; quantity: number }) =>
+      cartService.addItem(data),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["cart"] });
+      setQuantity(1);
+    },
   });
 
   if (isLoading) {
@@ -58,7 +69,7 @@ const ProductDetailsPage = () => {
 
   const addToCart = () => {
     if (!product.isInStock) return;
-    console.log("Added to cart:", product, "x", quantity);
+    addToCartMutation.mutate({ productId, quantity });
   };
 
   const bonusRate = product.bonusRate ?? 0;
@@ -112,6 +123,7 @@ const ProductDetailsPage = () => {
                 onDecrease={decrease}
                 onIncrease={increase}
                 onAddToCart={addToCart}
+                isPending={addToCartMutation.isPending}
               />
             </div>
           </div>
