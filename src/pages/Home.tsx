@@ -1,4 +1,4 @@
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import { useQuery } from "@tanstack/react-query";
 import PageWrapper from "../components/PageWrapper";
 import FiltersButton from "../components/features/home/FiltersButton";
@@ -6,7 +6,7 @@ import { useSearchStore } from "../stores/searchStore";
 import ProductsGrid from "../components/features/home/ProductsGrid";
 import { useFiltersStore } from "../stores/filtersStore";
 import { productService } from "../services/api/productService";
-import type { ProductFilterDto } from "../types/product";
+import type { Product } from "../types/product";
 import { useTranslation } from "react-i18next";
 
 const HomePage = () => {
@@ -15,36 +15,44 @@ const HomePage = () => {
   const { searchQuery } = useSearchStore();
   const { categories, minPrice, maxPrice, inStockOnly } = useFiltersStore();
 
-  // Не передаємо SearchText в API, щоб отримати всі продукти
-  const filterParams: ProductFilterDto = {
-    Category: categories.length > 0 ? categories[0] : undefined,
-    MinPrice: minPrice ?? undefined,
-    MaxPrice: maxPrice ?? undefined,
-    InStock: inStockOnly ? true : undefined,
-    PageNumber: 1,
-    PageSize: 100, // Збільшуємо розмір для локального пошуку
-  };
-
   const { data, isLoading, isError } = useQuery({
-    queryKey: ["products", filterParams],
-    queryFn: () => productService.getAll(filterParams),
+    queryKey: ["products"],
+    queryFn: () => productService.getAll({ PageNumber: 1, PageSize: 100 }),
     staleTime: 1000 * 60,
   });
 
-  // Локальна фільтрація по назві
   const filteredProducts = useMemo(() => {
     if (!data) return [];
 
-    if (!searchQuery.trim()) {
-      return data;
+    let result: Product[] = data;
+
+    if (categories.length > 0) {
+      result = result.filter((product) =>
+        product.categories.some((cat) => categories.includes(cat))
+      );
     }
 
-    const searchLower = searchQuery.toLowerCase().trim();
+    if (minPrice !== null) {
+      result = result.filter((product) => product.price >= minPrice);
+    }
 
-    return data.filter((product) =>
-      product.name.toLowerCase().includes(searchLower)
-    );
-  }, [data, searchQuery]);
+    if (maxPrice !== null) {
+      result = result.filter((product) => product.price <= maxPrice);
+    }
+
+    if (inStockOnly) {
+      result = result.filter((product) => product.isInStock);
+    }
+
+    if (searchQuery.trim()) {
+      const searchLower = searchQuery.toLowerCase().trim();
+      result = result.filter((product) =>
+        product.name.toLowerCase().includes(searchLower)
+      );
+    }
+
+    return result;
+  }, [data, categories, minPrice, maxPrice, inStockOnly, searchQuery]);
 
   return (
     <PageWrapper>
