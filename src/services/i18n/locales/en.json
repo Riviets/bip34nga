@@ -6,12 +6,15 @@
     "contacts": "Contacts"
   },
   "login": {
-    "title": "Login",
+    "title": "Log In",
     "email": "Email",
     "password": "Password",
     "logIn": "Log In",
     "dontHaveAccount": "Don't have an account?",
-    "signUp": "Sign up"
+    "signUp": "Sign Up",
+    "invalidCredentials": "Invalid email or password. Please try again.",
+    "invalidInput": "Please check your input and try again.",
+    "errorOccurred": "An error occurred. Please try again later."
   },
   "signup": {
     "title": "Sign Up",
@@ -21,7 +24,10 @@
     "confirmPassword": "Confirm Password",
     "signUp": "Sign Up",
     "alreadyHaveAccount": "Already have an account?",
-    "logIn": "Log in"
+    "logIn": "Log In",
+    "emailAlreadyExists": "This email is already registered. Please use another email or log in.",
+    "invalidInput": "Please check your input and try again.",
+    "errorOccurred": "An error occurred. Please try again later."
   },
   "about": {
     "title": "About Us",

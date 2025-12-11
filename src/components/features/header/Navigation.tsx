@@ -1,6 +1,8 @@
 import { Link } from "react-router-dom";
 import { ShoppingCart, User, Coins, Heart } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { useWishlist } from "../../../hooks/useWishlist";
+import { useCart } from "../../../hooks/useCart";
 
 interface NavigationProps {
   isAuthenticated: boolean;
@@ -8,6 +10,10 @@ interface NavigationProps {
 
 const Navigation = ({ isAuthenticated }: NavigationProps) => {
   const { t } = useTranslation();
+  const { wishlist } = useWishlist();
+  const { totalItems: cartItemsCount } = useCart();
+
+  const wishlistCount = wishlist?.items?.length ?? 0;
 
   return (
     <nav>
@@ -17,7 +23,7 @@ const Navigation = ({ isAuthenticated }: NavigationProps) => {
           <Coins className="w-5 h-5 text-yellow-400" />
         </li>
 
-        <li>
+        <li className="relative">
           <Link
             to="/wishlist"
             className="size-10 flex items-center justify-center rounded-full 
@@ -28,9 +34,14 @@ const Navigation = ({ isAuthenticated }: NavigationProps) => {
           >
             <Heart className="w-5 h-5 text-gray-900 dark:text-white" />
           </Link>
+          {wishlistCount > 0 && (
+            <span className="absolute -bottom-1 -right-1 size-5 flex items-center justify-center text-xs font-bold text-white bg-red-500 rounded-full border-2 border-white dark:border-zinc-800">
+              {wishlistCount > 9 ? "9+" : wishlistCount}
+            </span>
+          )}
         </li>
 
-        <li>
+        <li className="relative">
           <Link
             to="/cart"
             className="size-10 flex items-center justify-center rounded-full 
@@ -41,6 +52,11 @@ const Navigation = ({ isAuthenticated }: NavigationProps) => {
           >
             <ShoppingCart className="w-5 h-5 text-gray-900 dark:text-white" />
           </Link>
+          {cartItemsCount > 0 && (
+            <span className="absolute -bottom-1 -right-1 size-5 flex items-center justify-center text-xs font-bold text-white bg-red-500 rounded-full border-2 border-white dark:border-zinc-800">
+              {cartItemsCount > 9 ? "9+" : cartItemsCount}
+            </span>
+          )}
         </li>
 
         {isAuthenticated ? (

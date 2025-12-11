@@ -1,15 +1,14 @@
 export interface CartItem {
   productId: number;
   productName: string;
-  unitPrice: number;
   quantity: number;
-  totalPrice: number;
-  imageUrl?: string;
+  price: number;
+  imageUrl: string;
 }
 
 export interface Cart {
-  id: number;
   userId: string;
+  userEmail: string;
   items: CartItem[];
   totalSum: number;
 }

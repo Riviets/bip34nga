@@ -1,6 +1,6 @@
 import type { Product } from "../../../types/product";
 import { Heart } from "lucide-react";
-import { useWishlistStore } from "../../../stores/wishlistStore";
+import { useWishlist } from "../../../hooks/useWishlist";
 import { useNavigate } from "react-router-dom";
 
 interface ProductCardProps {
@@ -11,13 +11,16 @@ const ProductCard = ({ product }: ProductCardProps) => {
   const { imageUrl, name, description, price, id } = product;
   const navigate = useNavigate();
 
-  const { addItem, removeItem, isInWishlist } = useWishlistStore();
+  const { isInWishlist, toggleWishlist } = useWishlist();
   const inWishlist = isInWishlist(id);
 
-  const toggleWishlist = (e: React.MouseEvent) => {
+  const handleToggleWishlist = async (e: React.MouseEvent) => {
     e.stopPropagation();
-    if (inWishlist) removeItem(id);
-    else addItem(product);
+    try {
+      await toggleWishlist(product);
+    } catch (error) {
+      console.error("Failed to toggle wishlist:", error);
+    }
   };
 
   const placeholderImage =
@@ -57,7 +60,7 @@ const ProductCard = ({ product }: ProductCardProps) => {
           </p>
 
           <button
-            onClick={toggleWishlist}
+            onClick={handleToggleWishlist}
             className="p-1 rounded-full cursor-pointer hover:scale-110 transition-transform duration-200"
           >
             <Heart
