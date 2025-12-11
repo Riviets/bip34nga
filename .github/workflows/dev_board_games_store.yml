@@ -1,0 +1,27 @@
+name: Build and deploy React app to Self-hosted runner - board-games-store
+
+on:
+  push:
+    branches:
+      - master
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: self-hosted
+    permissions:
+      id-token: write #This is required for requesting the JWT
+      contents: read #This is required for actions/checkout
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Create .env
+        run: echo '${{ secrets.ENV }}' > .env
+
+      - name: Deploy with Docker
+        run: |
+          echo "Building and starting container..."
+          
+          sudo systemctl restart board-games-store-fe.service
