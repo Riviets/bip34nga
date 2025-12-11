@@ -1,12 +1,12 @@
 import PageWrapper from "../components/PageWrapper";
 import { useTranslation } from "react-i18next";
-import { useWishlistStore } from "../stores/wishlistStore";
+import { useWishlist } from "../hooks/useWishlist";
 import ProductCard from "../components/features/home/ProductCard";
 import type { Product } from "../types/product";
 
 const WishlistPage = () => {
   const { t } = useTranslation();
-  const { items } = useWishlistStore();
+  const { wishlist, isLoading } = useWishlist();
 
   return (
     <PageWrapper>
@@ -19,7 +19,15 @@ const WishlistPage = () => {
             </p>
           </section>
 
-          {items.length === 0 ? (
+          {isLoading ? (
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 sm:gap-8">
+              {[...Array(4)].map((_, index) => (
+                <div key={`skeleton-${index}`} className="animate-pulse">
+                  <div className="bg-zinc-200 dark:bg-zinc-700 rounded-lg h-[350px]" />
+                </div>
+              ))}
+            </div>
+          ) : !wishlist?.items || wishlist.items.length === 0 ? (
             <p className="text-center text-gray-600 dark:text-zinc-400 text-lg">
               {t("wishlist.empty")}
             </p>
@@ -28,7 +36,7 @@ const WishlistPage = () => {
               className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 
                          gap-6 sm:gap-8"
             >
-              {items.map((product: Product) => (
+              {wishlist.items.map((product: Product) => (
                 <ProductCard key={product.id} product={product} />
               ))}
             </section>

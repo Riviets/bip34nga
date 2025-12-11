@@ -5,7 +5,7 @@ import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, AlertCircle } from "lucide-react";
 import Button from "../../ui/Button";
 import PasswordInput from "../../ui/PasswordInput";
 import { authService } from "../../../services/api/authService";
@@ -29,9 +29,12 @@ const SignupForm = () => {
   });
 
   const [loading, setLoading] = useState(false);
+  const [signupError, setSignupError] = useState<string | null>(null);
 
   const onSubmit = async (data: SignupFormData) => {
     setLoading(true);
+    setSignupError(null);
+
     try {
       const base = import.meta.env.VITE_API_URL ?? "";
       await authService.register({
@@ -41,8 +44,16 @@ const SignupForm = () => {
         confirmPassword: data.confirmPassword,
         clientConfirmationUrl: `${base}/api/account/confirm-email`,
       });
-    } catch (error) {
+    } catch (error: any) {
       console.error("Signup error:", error);
+
+      if (error.response?.status === 409) {
+        setSignupError(t("signup.emailAlreadyExists"));
+      } else if (error.response?.status === 400) {
+        setSignupError(t("signup.invalidInput"));
+      } else {
+        setSignupError(t("signup.errorOccurred"));
+      }
     } finally {
       setLoading(false);
     }
@@ -89,6 +100,7 @@ const SignupForm = () => {
                 onChange={(e) => {
                   register("name").onChange(e);
                   trigger("name");
+                  if (signupError) setSignupError(null);
                 }}
                 placeholder={t("signup.name")}
                 className={inputBaseClasses}
@@ -117,6 +129,7 @@ const SignupForm = () => {
                 onChange={(e) => {
                   register("email").onChange(e);
                   trigger("email");
+                  if (signupError) setSignupError(null);
                 }}
                 placeholder={t("signup.email")}
                 className={inputBaseClasses}
@@ -145,6 +158,7 @@ const SignupForm = () => {
               onChange={(e) => {
                 register("password").onChange(e);
                 trigger("password");
+                if (signupError) setSignupError(null);
               }}
               placeholder={t("signup.password")}
               error={errors.password?.message}
@@ -156,6 +170,7 @@ const SignupForm = () => {
               onChange={(e) => {
                 register("confirmPassword").onChange(e);
                 trigger("confirmPassword");
+                if (signupError) setSignupError(null);
               }}
               placeholder={t("signup.confirmPassword")}
               error={errors.confirmPassword?.message}
@@ -195,6 +210,24 @@ const SignupForm = () => {
             {t("signup.logIn")}
           </Link>
         </p>
+        <div className="h-12">
+          <AnimatePresence mode="wait">
+            {signupError && (
+              <motion.div
+                initial={{ opacity: 0, y: -10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -10 }}
+                transition={{ duration: 0.3 }}
+                className="flex items-center gap-2 p-3 rounded-lg bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800"
+              >
+                <AlertCircle className="w-5 h-5 text-red-600 dark:text-red-400 flex-shrink-0" />
+                <p className="text-sm text-red-600 dark:text-red-400">
+                  {signupError}
+                </p>
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </div>
         <div className="absolute top-4 right-4">
           <LanguageSwitcher />
         </div>
