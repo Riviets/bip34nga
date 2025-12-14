@@ -1,10 +1,12 @@
 import { useTranslation } from "react-i18next";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { commentService } from "../../../services/api/commentService";
+import { commentReportService } from "../../../services/api/commentReportService";
 import * as DropdownMenu from "@radix-ui/react-dropdown-menu";
-import { MoreVertical, Trash2, Flag } from "lucide-react";
+import { MoreVertical, Trash2, Flag, AlertCircle } from "lucide-react";
 import type { Comment } from "../../../types/comment";
 import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 
 interface CommentItemProps {
   comment: Comment;
@@ -20,6 +22,9 @@ export const CommentItem = ({
   const { t } = useTranslation();
   const queryClient = useQueryClient();
   const [showReportDialog, setShowReportDialog] = useState(false);
+  const [reportReason, setReportReason] = useState("");
+  const [reportError, setReportError] = useState<string | null>(null);
+  const [reportSuccess, setReportSuccess] = useState(false);
 
   const isOwner = currentUserId && currentUserId === comment.userId;
 
@@ -27,6 +32,28 @@ export const CommentItem = ({
     mutationFn: () => commentService.delete(comment.id),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["comments", productId] });
+    },
+  });
+
+  const reportCommentMutation = useMutation({
+    mutationFn: (reason: string) =>
+      commentReportService.create(comment.id, { reason }),
+    onSuccess: () => {
+      setReportSuccess(true);
+      setReportReason("");
+      setTimeout(() => {
+        setShowReportDialog(false);
+        setReportSuccess(false);
+      }, 2000);
+    },
+    onError: (error: any) => {
+      if (error.response?.status === 409) {
+        setReportError(t("comments.alreadyReported"));
+      } else if (error.response?.status === 400) {
+        setReportError(t("comments.invalidReport"));
+      } else {
+        setReportError(t("comments.reportError"));
+      }
     },
   });
 
@@ -38,6 +65,17 @@ export const CommentItem = ({
 
   const handleReport = () => {
     setShowReportDialog(true);
+    setReportError(null);
+    setReportSuccess(false);
+  };
+
+  const handleSubmitReport = () => {
+    if (!reportReason.trim()) {
+      setReportError(t("comments.reasonRequired"));
+      return;
+    }
+
+    reportCommentMutation.mutate(reportReason.trim());
   };
 
   const avatarUrl = `https://ui-avatars.com/api/?name=${encodeURIComponent(
@@ -109,32 +147,122 @@ export const CommentItem = ({
         </div>
       </div>
 
-      {showReportDialog && (
-        <div
-          className="fixed inset-0 bg-black/50 flex items-center justify-center z-50"
-          onClick={() => setShowReportDialog(false)}
-        >
-          <div
-            className="bg-white dark:bg-zinc-800 rounded-lg p-6 max-w-md w-full mx-4"
-            onClick={(e) => e.stopPropagation()}
+      <AnimatePresence>
+        {showReportDialog && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 bg-black/50 flex items-center justify-center z-50"
+            onClick={() => setShowReportDialog(false)}
           >
-            <h3 className="text-lg font-semibold text-zinc-900 dark:text-white mb-4">
-              {t("comments.reportComment")}
-            </h3>
-            <p className="text-zinc-600 dark:text-zinc-400 mb-4">
-              {t("comments.reportComingSoon")}
-            </p>
-            <div className="flex justify-end">
-              <button
-                onClick={() => setShowReportDialog(false)}
-                className="px-4 py-2 bg-zinc-200 dark:bg-zinc-700 text-zinc-900 dark:text-white rounded-lg hover:bg-zinc-300 dark:hover:bg-zinc-600 transition-colors"
-              >
-                {t("common.close")}
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
+            <motion.div
+              initial={{ scale: 0.95, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.95, opacity: 0 }}
+              className="bg-white dark:bg-zinc-800 rounded-lg p-6 max-w-md w-full mx-4"
+              onClick={(e) => e.stopPropagation()}
+            >
+              {reportSuccess ? (
+                <div className="text-center py-4">
+                  <div className="w-16 h-16 bg-green-100 dark:bg-green-900/30 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <svg
+                      className="w-8 h-8 text-green-600 dark:text-green-400"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={2}
+                        d="M5 13l4 4L19 7"
+                      />
+                    </svg>
+                  </div>
+                  <h3 className="text-lg font-semibold text-zinc-900 dark:text-white mb-2">
+                    {t("comments.reportSent")}
+                  </h3>
+                  <p className="text-zinc-600 dark:text-zinc-400">
+                    {t("comments.reportThankYou")}
+                  </p>
+                </div>
+              ) : (
+                <>
+                  <h3 className="text-lg font-semibold text-zinc-900 dark:text-white mb-4">
+                    {t("comments.reportComment")}
+                  </h3>
+
+                  <div className="h-12 mb-4">
+                    <AnimatePresence mode="wait">
+                      {reportError && (
+                        <motion.div
+                          initial={{ opacity: 0, y: -10 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          exit={{ opacity: 0, y: -10 }}
+                          transition={{ duration: 0.3 }}
+                          className="flex items-center gap-2 p-3 rounded-lg bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800"
+                        >
+                          <AlertCircle className="w-5 h-5 text-red-600 dark:text-red-400 flex-shrink-0" />
+                          <p className="text-sm text-red-600 dark:text-red-400">
+                            {reportError}
+                          </p>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </div>
+
+                  <textarea
+                    value={reportReason}
+                    onChange={(e) => {
+                      setReportReason(e.target.value);
+                      if (reportError) setReportError(null);
+                    }}
+                    placeholder={t("comments.reportPlaceholder")}
+                    className="w-full h-32 px-4 py-2 rounded-lg bg-zinc-100 dark:bg-zinc-900 text-zinc-900 dark:text-white border border-zinc-300 dark:border-zinc-700 focus:outline-none focus:ring-2 focus:ring-green-400 resize-none"
+                    maxLength={500}
+                  />
+                  <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-1 text-right">
+                    {reportReason.length}/500
+                  </p>
+
+                  <div className="flex gap-3 mt-4">
+                    <button
+                      onClick={() => setShowReportDialog(false)}
+                      disabled={reportCommentMutation.isPending}
+                      className="flex-1 px-4 py-2 bg-zinc-200 dark:bg-zinc-700 text-zinc-900 dark:text-white rounded-lg hover:bg-zinc-300 dark:hover:bg-zinc-600 transition-colors disabled:opacity-50"
+                    >
+                      {t("common.cancel")}
+                    </button>
+                    <button
+                      onClick={handleSubmitReport}
+                      disabled={reportCommentMutation.isPending}
+                      className="flex-1 px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 transition-colors disabled:opacity-50 flex items-center justify-center gap-2"
+                    >
+                      {reportCommentMutation.isPending ? (
+                        <motion.span
+                          animate={{ rotate: 360 }}
+                          transition={{
+                            repeat: Infinity,
+                            ease: "linear",
+                            duration: 1,
+                          }}
+                          className="border-2 border-t-transparent border-white rounded-full w-4 h-4"
+                        />
+                      ) : (
+                        <>
+                          <Flag className="w-4 h-4" />
+                          {t("comments.submitReport")}
+                        </>
+                      )}
+                    </button>
+                  </div>
+                </>
+              )}
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 };
