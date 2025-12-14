@@ -1,20 +1,19 @@
 export interface Comment {
   id: number;
-  text: string;
-  rating?: number;
-  userName?: string;
+  content: string;
   userId: string;
+  userName: string;
   productId: number;
   createdAt: string;
   updatedAt?: string;
 }
 
-export interface PagedResult<T> {
-  items: T[];
-  totalCount: number;
-  pageNumber: number;
-  pageSize: number;
-  totalPages: number;
+export interface CreateCommentDto {
+  content: string;
+}
+
+export interface UpdateCommentDto {
+  content: string;
 }
 
 export interface CommentPaginationDto {
@@ -22,12 +21,10 @@ export interface CommentPaginationDto {
   PageSize?: number;
 }
 
-export interface CreateCommentDto {
-  text: string;
-  rating?: number;
-}
-
-export interface UpdateCommentDto {
-  text: string;
-  rating?: number;
+export interface PagedResult<T> {
+  items: T[];
+  pageNumber: number;
+  pageSize: number;
+  totalPages: number;
+  totalCount: number;
 }

@@ -1,7 +1,10 @@
 import { useQuery } from "@tanstack/react-query";
 import { commentService } from "../../../services/api/commentService";
+import { authService } from "../../../services/api/authService";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import { CommentForm } from "./CommentForm";
+import { CommentsList } from "./CommentsList";
 
 interface CommentsSectionProps {
   productId: number;
@@ -11,6 +14,12 @@ export const CommentsSection = ({ productId }: CommentsSectionProps) => {
   const { t } = useTranslation();
   const [page, setPage] = useState(1);
   const pageSize = 10;
+
+  const { data: currentUser } = useQuery({
+    queryKey: ["currentUser"],
+    queryFn: () => authService.getMe(),
+    retry: false,
+  });
 
   const { data, isLoading, isError } = useQuery({
     queryKey: ["comments", productId, page],
@@ -46,58 +55,18 @@ export const CommentsSection = ({ productId }: CommentsSectionProps) => {
         {t("comments.title")}
       </h2>
 
-      {comments.length === 0 ? (
-        <p className="text-zinc-600 dark:text-zinc-400">
-          {t("comments.noComments")}
-        </p>
-      ) : (
-        <div className="space-y-4">
-          {comments.map((comment) => (
-            <div
-              key={comment.id}
-              className="p-4 bg-zinc-100 dark:bg-zinc-900 rounded-lg"
-            >
-              <div className="flex justify-between items-start mb-2">
-                <span className="font-medium text-zinc-900 dark:text-white">
-                  {comment.userName}
-                </span>
-                <span className="text-sm text-zinc-500 dark:text-zinc-400">
-                  {new Date(comment.createdAt).toLocaleDateString()}
-                </span>
-              </div>
-              <p className="text-zinc-700 dark:text-zinc-300">{comment.text}</p>
-              {comment.rating && (
-                <div className="mt-2 text-yellow-500">
-                  {"★".repeat(comment.rating)}
-                  {"☆".repeat(5 - comment.rating)}
-                </div>
-              )}
-            </div>
-          ))}
-        </div>
-      )}
+      <div className="mb-8">
+        <CommentForm productId={productId} onSuccess={() => setPage(1)} />
+      </div>
 
-      {totalPages > 1 && (
-        <div className="mt-6 flex justify-center gap-2">
-          <button
-            onClick={() => setPage((p) => Math.max(1, p - 1))}
-            disabled={page === 1}
-            className="px-4 py-2 bg-zinc-200 dark:bg-zinc-700 rounded disabled:opacity-50"
-          >
-            {t("common.previous")}
-          </button>
-          <span className="px-4 py-2 text-zinc-900 dark:text-white">
-            {page} / {totalPages}
-          </span>
-          <button
-            onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-            disabled={page === totalPages}
-            className="px-4 py-2 bg-zinc-200 dark:bg-zinc-700 rounded disabled:opacity-50"
-          >
-            {t("common.next")}
-          </button>
-        </div>
-      )}
+      <CommentsList
+        comments={comments}
+        currentUserId={currentUser?.id}
+        productId={productId}
+        page={page}
+        totalPages={totalPages}
+        onPageChange={setPage}
+      />
     </div>
   );
 };

@@ -102,6 +102,7 @@ const ProductDetailsPage = () => {
             <div className="flex flex-col gap-6">
               <ProductInfo
                 product={{
+                  id: product.id,
                   name: product.name,
                   description: product.description,
                   price: product.price,
@@ -110,6 +111,8 @@ const ProductDetailsPage = () => {
                   categories: product.categories || [],
                   bonusRate: bonusRate,
                   maxBonusPaymentPercent: maxBonusPayment,
+                  imageUrl: product.imageUrl || undefined,
+                  stockQuantity: product.stockQuantity,
                 }}
                 quantity={quantity}
                 bonusAmount={bonusAmount}

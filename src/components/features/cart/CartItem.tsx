@@ -1,7 +1,6 @@
 import { Trash2, Minus, Plus } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import type { CartItem as CartItemType } from "../../../types/cart";
-import { useEffect } from "react";
 
 interface CartItemProps {
   item: CartItemType;
@@ -19,10 +18,6 @@ const CartItem = ({
   isUpdating = false,
 }: CartItemProps) => {
   const { t } = useTranslation();
-
-  useEffect(() => {
-    console.log(JSON.stringify(item));
-  }, [item]);
 
   return (
     <div className="bg-white dark:bg-zinc-900 border border-gray-200 dark:border-zinc-800 rounded-xl p-4 flex items-center gap-4 shadow-md">

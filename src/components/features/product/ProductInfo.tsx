@@ -1,8 +1,11 @@
-import { Flag, Star, Gift, Percent } from "lucide-react";
+import { Flag, Star, Gift, Percent, Heart } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { useWishlist } from "../../../hooks/useWishlist";
+import type { Product } from "../../../types/product";
 
 interface ProductInfoProps {
   product: {
+    id: number;
     name: string;
     description: string | null;
     price: number;
@@ -11,6 +14,8 @@ interface ProductInfoProps {
     categories: string[];
     bonusRate: number;
     maxBonusPaymentPercent: number;
+    imageUrl?: string;
+    stockQuantity?: number;
   };
   quantity: number;
   bonusAmount: string;
@@ -24,19 +29,49 @@ export const ProductInfo = ({
   onReportClick,
 }: ProductInfoProps) => {
   const { t } = useTranslation();
+  const { isInWishlist, toggleWishlist } = useWishlist();
+  const inWishlist = isInWishlist(product.id);
+
+  const handleToggleWishlist = async (e: React.MouseEvent) => {
+    e.stopPropagation();
+    try {
+      await toggleWishlist(product as Product);
+    } catch (error) {
+      console.error("Failed to toggle wishlist:", error);
+    }
+  };
 
   return (
     <div className="relative flex flex-col gap-6">
-      {/* Report Button */}
-      <button
-        onClick={onReportClick}
-        title={t("report.button")}
-        className="absolute top-0 right-4 w-10 h-10 p-2 bg-red-600 text-white rounded-lg font-medium hover:bg-red-700 transition flex items-center justify-center shadow-lg z-10"
-      >
-        <Flag size={20} />
-      </button>
+      <div className="absolute top-0 right-4 flex gap-2 z-10">
+        <button
+          onClick={handleToggleWishlist}
+          title={
+            inWishlist
+              ? t("wishlist.removeFromWishlist")
+              : t("wishlist.addToWishlist")
+          }
+          className="w-10 h-10 p-2 bg-white dark:bg-zinc-800 border-2 border-zinc-200 dark:border-zinc-700 rounded-lg hover:scale-110 transition-transform duration-200 flex items-center justify-center shadow-lg"
+        >
+          <Heart
+            size={20}
+            className={
+              inWishlist
+                ? "text-yellow-500 fill-yellow-500"
+                : "text-zinc-600 dark:text-zinc-400"
+            }
+          />
+        </button>
 
-      {/* Header */}
+        <button
+          onClick={onReportClick}
+          title={t("report.button")}
+          className="w-10 h-10 p-2 bg-red-600 text-white rounded-lg font-medium hover:bg-red-700 transition flex items-center justify-center shadow-lg"
+        >
+          <Flag size={20} />
+        </button>
+      </div>
+
       <div>
         <h1 className="text-3xl md:text-4xl font-bold text-zinc-900 dark:text-white">
           {product.name}
@@ -60,7 +95,6 @@ export const ProductInfo = ({
         </div>
       </div>
 
-      {/* Rating */}
       {product.rating > 0 && (
         <div className="flex items-center gap-2">
           <div className="flex items-center text-yellow-500">
@@ -81,19 +115,16 @@ export const ProductInfo = ({
         </div>
       )}
 
-      {/* Description */}
       <p className="text-zinc-700 dark:text-zinc-300 text-base leading-relaxed">
         {product.description || t("product.noDescription")}
       </p>
 
-      {/* Price */}
       <div className="py-4 border-y border-zinc-200 dark:border-zinc-700">
         <p className="text-4xl font-bold text-zinc-900 dark:text-white">
           ${product.price.toFixed(2)}
         </p>
       </div>
 
-      {/* Categories */}
       {product.categories && product.categories.length > 0 && (
         <div>
           <p className="text-sm font-medium text-zinc-600 dark:text-zinc-400 mb-2">
@@ -112,7 +143,6 @@ export const ProductInfo = ({
         </div>
       )}
 
-      {/* Bonus Info */}
       {(product.bonusRate > 0 || product.maxBonusPaymentPercent > 0) && (
         <div className="bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-lg p-4 space-y-2">
           {product.bonusRate > 0 && (

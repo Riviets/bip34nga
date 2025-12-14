@@ -151,7 +151,18 @@
     "placeholder": "Leave your comment...",
     "submit": "Submit",
     "mockText": "Great product! I'm very satisfied with the purchase.",
-    "noComments": "No comments yet. Be the first to comment!"
+    "noComments": "No comments yet. Be the first to comment!",
+    "delete": "Delete",
+    "report": "Report",
+    "confirmDelete": "Are you sure you want to delete this comment?",
+    "reportComment": "Report Comment",
+    "reportComingSoon": "The report feature will be available soon.",
+    "addComment": "Add Comment",
+    "yourComment": "Comment below",
+    "sending": "Sending...",
+    "errorSubmitting": "Error submitting comment. Please try again later.",
+    "loginRequired": "You must be logged in to submit a comment.",
+    "loginRequiredDescription": "Please log in to share your thoughts on this product."
   },
   "report": {
     "button": "Report product",
@@ -169,7 +180,11 @@
   },
   "common": {
     "loading": "Loading...",
-    "error": "An error occurred. Please try again later."
+    "error": "An error occurred. Please try again later.",
+    "deleting": "Deleting...",
+    "close": "Close",
+    "cancel": "Cancel",
+    "sending": "Sending..."
   },
   "errors": {
     "noProducts": "Error loading products"
