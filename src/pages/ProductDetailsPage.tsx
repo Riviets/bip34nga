@@ -8,6 +8,7 @@ import ReportModal from "../components/features/product/ReportModal";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { productService } from "../services/api/productService";
 import { cartService } from "../services/api/cartService";
+import { authService } from "../services/api/authService";
 import { ProductInfo } from "../components/features/product/ProductInfo";
 import { ProductActions } from "../components/features/product/ProductActions";
 import { SimilarProducts } from "../components/features/product/SimilarProducts";
@@ -31,6 +32,12 @@ const ProductDetailsPage = () => {
   } = useQuery({
     queryKey: ["product", productId],
     queryFn: () => productService.getById(productId),
+  });
+
+  const { data: user } = useQuery({
+    queryKey: ["me"],
+    queryFn: authService.getMe,
+    retry: false,
   });
 
   const addToCartMutation = useMutation({
@@ -141,7 +148,7 @@ const ProductDetailsPage = () => {
         open={showReport}
         onOpenChange={setShowReport}
         productId={product.id}
-        userId={"123"}
+        userId={user?.id ?? null}
       />
     </PageWrapper>
   );

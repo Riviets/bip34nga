@@ -1,8 +1,10 @@
 import { Link } from "react-router-dom";
 import { ShoppingCart, User, Coins, Heart } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { useQuery } from "@tanstack/react-query";
 import { useWishlist } from "../../../hooks/useWishlist";
 import { useCart } from "../../../hooks/useCart";
+import { authService } from "../../../services/api/authService";
 
 interface NavigationProps {
   isAuthenticated: boolean;
@@ -13,15 +15,28 @@ const Navigation = ({ isAuthenticated }: NavigationProps) => {
   const { wishlist } = useWishlist();
   const { totalItems: cartItemsCount } = useCart();
 
+  const { data: user } = useQuery({
+    queryKey: ["me"],
+    queryFn: authService.getMe,
+    enabled: isAuthenticated,
+    staleTime: 1000 * 60 * 5,
+  });
+
   const wishlistCount = wishlist?.items?.length ?? 0;
+
+  const bonusBalance = user?.bonusBalance ?? 0;
 
   return (
     <nav>
       <ul className="flex items-center gap-5 text-gray-900 dark:text-white">
-        <li className="flex items-center gap-2 text-sm font-medium bg-gray-200/60 dark:bg-zinc-700/60 px-3 py-1.5 rounded-full select-none">
-          <span className="text-gray-900 dark:text-white">128</span>
-          <Coins className="w-5 h-5 text-yellow-400" />
-        </li>
+        {isAuthenticated && (
+          <li className="flex items-center gap-2 text-sm font-medium bg-gray-200/60 dark:bg-zinc-700/60 px-3 py-1.5 rounded-full select-none animate-fadeIn">
+            <span className="text-gray-900 dark:text-white font-bold">
+              {bonusBalance}
+            </span>
+            <Coins className="w-5 h-5 text-yellow-400 fill-yellow-400/20" />
+          </li>
+        )}
 
         <li className="relative">
           <Link

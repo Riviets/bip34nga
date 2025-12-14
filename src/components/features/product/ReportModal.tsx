@@ -2,6 +2,8 @@ import { useState } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
 import { X } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { useMutation } from "@tanstack/react-query";
+import { productReportService } from "../../../services/api/productreportService";
 
 interface ReportModalProps {
   open: boolean;
@@ -18,25 +20,30 @@ const ReportModal = ({
 }: ReportModalProps) => {
   const { t } = useTranslation();
   const [reason, setReason] = useState("");
-  const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const handleSubmit = async () => {
-    if (!reason.trim()) return;
+  const reportMutation = useMutation({
+    mutationFn: async () => {
+      if (!userId) {
+        throw new Error("User must be logged in");
+      }
 
-    setIsSubmitting(true);
-
-    // await api.post("/api/ProductReport/create", {
-    //   userId,
-    //   productId,
-    //   reason,
-    //   status: "new",
-    // });
-
-    setTimeout(() => {
-      setIsSubmitting(false);
+      return await productReportService.create({
+        productId,
+        reason,
+      });
+    },
+    onSuccess: () => {
       setReason("");
       onOpenChange(false);
-    }, 600);
+    },
+    onError: (error) => {
+      console.error("Failed to send report", error);
+    },
+  });
+
+  const handleSubmit = () => {
+    if (!reason.trim()) return;
+    reportMutation.mutate();
   };
 
   return (
@@ -47,6 +54,7 @@ const ReportModal = ({
             fixed inset-0 bg-black/40 dark:bg-black/60
             data-[state=open]:animate-fadeIn
             data-[state=closed]:animate-fadeOut
+            z-50
           "
         />
 
@@ -57,6 +65,7 @@ const ReportModal = ({
             outline-none border border-gray-200 dark:border-gray-700
             data-[state=open]:animate-modalIn
             data-[state=closed]:animate-modalOut
+            z-50
           "
         >
           <div className="flex justify-between items-center mb-4">
@@ -90,6 +99,15 @@ const ReportModal = ({
             onChange={(e) => setReason(e.target.value)}
           />
 
+          {!userId && (
+            <p className="text-red-500 text-sm mt-2">
+              {t(
+                "report.loginRequired",
+                "You need to login to report a product."
+              )}
+            </p>
+          )}
+
           <div className="flex justify-end gap-3 mt-5">
             <Dialog.Close asChild>
               <button
@@ -107,7 +125,7 @@ const ReportModal = ({
 
             <button
               onClick={handleSubmit}
-              disabled={!reason.trim() || isSubmitting}
+              disabled={!reason.trim() || reportMutation.isPending || !userId}
               className="
                 px-5 py-2 rounded-md font-medium
                 bg-red-600 text-white
@@ -117,7 +135,7 @@ const ReportModal = ({
                 cursor-pointer
               "
             >
-              {isSubmitting
+              {reportMutation.isPending
                 ? t("report.sending", "Sending…")
                 : t("report.submit", "Submit")}
             </button>
