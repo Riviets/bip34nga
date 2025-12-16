@@ -26,7 +26,6 @@ const ProfilePage = () => {
     queryFn: () => authService.getMe(),
   });
 
-  // Перевірка ролі користувача
   const isAdmin = () => {
     try {
       const token = localStorage.getItem("authToken");
@@ -41,7 +40,7 @@ const ProfilePage = () => {
   };
 
   const openAdmin = () => {
-    window.open("/admin", "_blank");
+    window.open("/admin");
   };
 
   const handleLogout = () => {
@@ -144,6 +143,11 @@ const ProfilePage = () => {
                         {user.email}
                       </p>
                     </div>
+                  </div>
+                  <div className="flex w-full justify-center mt-7">
+                    <Button onClick={() => navigate("/profile/orders")}>
+                      {t("profile.viewOrders")}
+                    </Button>
                   </div>
                 </div>
               </div>

@@ -11,6 +11,7 @@ import CartPage from "../pages/Cart";
 import WishlistPage from "../pages/Wishlist";
 import ProductDetailsPage from "../pages/ProductDetailsPage";
 import ProtectedRoute from "../components/ProtectedRoute";
+import OrdersPage from "../pages/OrdersPage";
 
 const router = createBrowserRouter([
   {
@@ -68,6 +69,14 @@ const router = createBrowserRouter([
   {
     path: "/product/:id",
     element: <ProductDetailsPage />,
+  },
+  {
+    path: "/profile/orders",
+    element: (
+      <ProtectedRoute>
+        <OrdersPage />
+      </ProtectedRoute>
+    ),
   },
   {
     path: "*",

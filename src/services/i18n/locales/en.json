@@ -89,7 +89,8 @@
     "noAvatarBadge": "Default",
     "admin": "Admin Panel",
     "logout": "Logout",
-    "loadError": "Failed to load profile data"
+    "loadError": "Failed to load profile data",
+    "viewOrders": "View Orders"
   },
   "validation": {
     "email": "Please enter a valid email address.",
@@ -196,5 +197,54 @@
   },
   "errors": {
     "noProducts": "Error loading products"
+  },
+  "orders": {
+    "title": "My Orders",
+    "noOrders": "You have no orders yet",
+    "createOrder": "Create Order",
+    "orderNumber": "Order #",
+    "status": "Status",
+    "paymentStatus": "Payment Status",
+    "total": "Total",
+    "createdAt": "Created",
+    "items": "items",
+    "payNow": "Pay Now",
+    "cancel": "Cancel Order",
+    "viewDetails": "View Details",
+    "hideDetails": "Hide Details"
+  },
+  "orderForm": {
+    "title": "Create Order",
+    "recipientName": "Recipient Name",
+    "recipientPhone": "Phone Number",
+    "deliveryMethod": "Delivery Method",
+    "city": "City",
+    "street": "Street",
+    "building": "Building",
+    "apartment": "Apartment",
+    "postalCode": "Postal Code",
+    "region": "Region",
+    "submit": "Place Order",
+    "cancel": "Cancel",
+    "creating": "Creating...",
+    "selectMethod": "Select delivery method",
+    "errors": {
+      "required": "This field is required",
+      "phoneInvalid": "Invalid phone number",
+      "emptyCart": "Your cart is empty"
+    }
+  },
+  "orderStatus": {
+    "pending": "Pending",
+    "processing": "Processing",
+    "shipped": "Shipped",
+    "delivered": "Delivered",
+    "cancelled": "Cancelled"
+  },
+  "paymentStatus": {
+    "pending": "Pending",
+    "paid": "Paid",
+    "failed": "Failed",
+    "refunded": "Refunded"
   }
 }

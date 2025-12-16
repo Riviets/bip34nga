@@ -1,16 +1,19 @@
 import { useState } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { useTranslation } from "react-i18next";
+import { useNavigate } from "react-router-dom";
+
 import PageWrapper from "../components/PageWrapper";
 import Title from "../components/ui/Title";
-import { useTranslation } from "react-i18next";
-import { motion, AnimatePresence } from "framer-motion";
 import CartItem from "../components/features/cart/CartItem";
+import CreateOrderModal from "../components/features/orders/CreateOrderModal";
 import { cartService } from "../services/api/cartService";
 
 const CartPage = () => {
   const [showModal, setShowModal] = useState(false);
   const { t } = useTranslation();
   const queryClient = useQueryClient();
+  const navigate = useNavigate();
 
   const { data: cart, isLoading } = useQuery({
     queryKey: ["cart"],
@@ -59,6 +62,14 @@ const CartPage = () => {
     removeMutation.mutate(productId);
   };
 
+  const handleOrderSuccess = () => {
+    queryClient.invalidateQueries({ queryKey: ["cart"] });
+
+    setShowModal(false);
+
+    navigate("/profile/orders");
+  };
+
   return (
     <PageWrapper>
       <main className="py-16 px-4 text-gray-900 dark:text-white transition-colors duration-300 min-h-[80vh]">
@@ -73,9 +84,18 @@ const CartPage = () => {
                 Loading cart...
               </div>
             ) : items.length === 0 ? (
-              <p className="text-center text-zinc-600 dark:text-zinc-400 py-10">
-                {t("cart.empty")}
-              </p>
+              <div className="flex flex-col items-center justify-center py-10 space-y-4">
+                <p className="text-center text-zinc-600 dark:text-zinc-400">
+                  {t("cart.empty")}
+                </p>
+                {/* Можна додати кнопку "Повернутись до покупок" */}
+                <button
+                  onClick={() => navigate("/products")}
+                  className="text-blue-600 hover:underline"
+                >
+                  Go to products
+                </button>
+              </div>
             ) : (
               items.map((item) => (
                 <CartItem
@@ -113,40 +133,15 @@ const CartPage = () => {
         </div>
       </main>
 
-      <AnimatePresence>
-        {showModal && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 bg-black/60 flex items-center justify-center z-50"
-            onClick={() => setShowModal(false)}
-          >
-            <motion.div
-              initial={{ scale: 0.9, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.9, opacity: 0 }}
-              className="bg-white dark:bg-zinc-900 p-6 rounded-xl shadow-xl w-[400px]"
-              onClick={(e) => e.stopPropagation()}
-            >
-              <h3 className="text-xl font-semibold text-gray-800 dark:text-white mb-4">
-                {t("cart.checkoutModalTitle")}
-              </h3>
-
-              <p className="text-zinc-600 dark:text-zinc-400">
-                {t("cart.checkoutPlaceholder")}
-              </p>
-
-              <button
-                className="mt-6 w-full py-2 rounded-md bg-zinc-200 dark:bg-zinc-700 text-zinc-900 dark:text-white hover:bg-zinc-300 dark:hover:bg-zinc-600 transition"
-                onClick={() => setShowModal(false)}
-              >
-                {t("cart.close")}
-              </button>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      {/* Тут ми підключаємо реальне модальне вікно.
+        CreateOrderModal вже має в собі Dialog.Root та Portal, 
+        тому його не треба обгортати в AnimatePresence або інші div-и.
+      */}
+      <CreateOrderModal
+        open={showModal}
+        onOpenChange={setShowModal}
+        onSuccess={handleOrderSuccess}
+      />
     </PageWrapper>
   );
 };

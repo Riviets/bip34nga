@@ -89,7 +89,8 @@
     "noAvatarBadge": "За замовчуванням",
     "admin": "Панель адміністратора",
     "logout": "Вийти",
-    "loadError": "Не вдалося завантажити дані профілю"
+    "loadError": "Не вдалося завантажити дані профілю",
+    "viewOrders": "Переглянути замовлення"
   },
   "validation": {
     "email": "Введіть коректну електронну адресу.",
@@ -195,5 +196,54 @@
   },
   "errors": {
     "noProducts": "Помилка завантаження товарів"
+  },
+  "orders": {
+    "title": "Мої замовлення",
+    "noOrders": "У вас ще немає замовлень",
+    "createOrder": "Створити замовлення",
+    "orderNumber": "Замовлення №",
+    "status": "Статус",
+    "paymentStatus": "Статус оплати",
+    "total": "Всього",
+    "createdAt": "Створено",
+    "items": "товарів",
+    "payNow": "Оплатити",
+    "cancel": "Скасувати замовлення",
+    "viewDetails": "Деталі",
+    "hideDetails": "Приховати деталі"
+  },
+  "orderForm": {
+    "title": "Створити замовлення",
+    "recipientName": "Ім'я одержувача",
+    "recipientPhone": "Номер телефону",
+    "deliveryMethod": "Спосіб доставки",
+    "city": "Місто",
+    "street": "Вулиця",
+    "building": "Будинок",
+    "apartment": "Квартира",
+    "postalCode": "Поштовий індекс",
+    "region": "Область",
+    "submit": "Оформити замовлення",
+    "cancel": "Скасувати",
+    "creating": "Створюємо...",
+    "selectMethod": "Оберіть спосіб доставки",
+    "errors": {
+      "required": "Це поле обов'язкове",
+      "phoneInvalid": "Невірний номер телефону",
+      "emptyCart": "Ваш кошик порожній"
+    }
+  },
+  "orderStatus": {
+    "pending": "Очікує",
+    "processing": "Обробляється",
+    "shipped": "Відправлено",
+    "delivered": "Доставлено",
+    "cancelled": "Скасовано"
+  },
+  "paymentStatus": {
+    "pending": "Очікує оплати",
+    "paid": "Оплачено",
+    "failed": "Помилка оплати",
+    "refunded": "Повернено"
   }
 }
