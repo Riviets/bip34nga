@@ -12,7 +12,7 @@ const Title = ({ children, className }: TitleProps) => {
   return (
     <h1
       className={cn(
-        "text-4xl font-semibold mb-6 text-gray-900 dark:text-white **text-center**", // Додано text-center
+        "text-4xl font-semibold mb-6 text-gray-900 dark:text-white text-center",
         className
       )}
     >

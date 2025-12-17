@@ -11,15 +11,26 @@ interface ProductsGridProps {
 }
 
 const ProductSkeleton = () => (
-  <div className="flex flex-col gap-3 animate-pulse">
-    <div className="w-full aspect-[3/4] bg-zinc-200 dark:bg-zinc-700 rounded-xl" />
+  <div
+    className="bg-white dark:bg-zinc-800 rounded-lg shadow-md overflow-hidden 
+                w-full h-[350px] flex flex-col relative animate-pulse"
+  >
+    <div className="h-48 w-full bg-gray-200 dark:bg-zinc-700 shrink-0"></div>
 
-    <div className="space-y-2">
-      <div className="h-4 bg-zinc-200 dark:bg-zinc-700 rounded w-3/4" />
-      <div className="h-4 bg-zinc-200 dark:bg-zinc-700 rounded w-1/2" />
+    <div className="p-4 flex flex-col flex-grow">
+      <div className="h-6 bg-gray-200 dark:bg-zinc-700 rounded w-3/4 mb-2" />
+
+      <div className="space-y-1 flex-grow">
+        <div className="h-4 bg-gray-200 dark:bg-zinc-700 rounded w-full" />
+        <div className="h-4 bg-gray-200 dark:bg-zinc-700 rounded w-5/6" />
+      </div>
+
+      <div className="flex justify-between items-center mt-3 pt-3 border-t border-gray-200 dark:border-zinc-800">
+        <div className="h-5 bg-gray-200 dark:bg-zinc-700 rounded w-1/4" />
+
+        <div className="w-7 h-7 bg-gray-200 dark:bg-zinc-700 rounded-full" />
+      </div>
     </div>
-
-    <div className="h-10 bg-zinc-200 dark:bg-zinc-700 rounded-lg mt-2 w-full" />
   </div>
 );
 

@@ -8,6 +8,7 @@ import type {
   LoginResponse,
   RegisterResponse,
   UserMe,
+  ConfirmEmailDto,
 } from "../../types/auth";
 
 export const authService = {
@@ -66,5 +67,14 @@ export const authService = {
 
   async resetPassword(dto: ResetPasswordDto) {
     await api.post("/api/accounts/reset-password", dto);
+  },
+
+  async confirmEmail(dto: ConfirmEmailDto): Promise<void> {
+    await api.get("/api/accounts/confirm-email", {
+      params: {
+        email: dto.email,
+        token: dto.token,
+      },
+    });
   },
 };

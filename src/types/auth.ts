@@ -44,3 +44,8 @@ export interface UserMe {
   bonusBalance: number;
   avatarUrl: string | null;
 }
+
+export interface ConfirmEmailDto {
+  email: string;
+  token: string;
+}

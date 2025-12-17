@@ -246,5 +246,29 @@
     "paid": "Paid",
     "failed": "Failed",
     "refunded": "Refunded"
+  },
+  "emailConfirm": {
+    "confirming": "Confirming your email...",
+    "pleaseWait": "Please wait while we verify your account",
+    "success": "Email Confirmed!",
+    "successMessage": "Your email has been successfully verified. You can now log in to your account.",
+    "error": "Confirmation Failed",
+    "missingParameters": "Missing email or token parameters",
+    "invalidToken": "Invalid or expired confirmation token",
+    "userNotFound": "User not found",
+    "errorOccurred": "An error occurred. Please try again.",
+    "goToLogin": "Go to Login",
+    "goToHome": "Back to Home"
+  },
+  "emailConfirmModal": {
+    "title": "Check your email!",
+    "description": "We've sent a confirmation email to your address",
+    "sentTo": "Sent to:",
+    "nextSteps": "Next steps:",
+    "step1": "Open your email inbox",
+    "step2": "Find the email from us (check Spam folder too)",
+    "step3": "Click the confirmation link",
+    "warning": "⚠️ The link is valid for 24 hours. If you don't see the email, check your Spam folder.",
+    "understood": "Got it, thanks!"
   }
 }

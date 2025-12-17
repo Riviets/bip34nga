@@ -12,6 +12,7 @@ import WishlistPage from "../pages/Wishlist";
 import ProductDetailsPage from "../pages/ProductDetailsPage";
 import ProtectedRoute from "../components/ProtectedRoute";
 import OrdersPage from "../pages/OrdersPage";
+import EmailConfirmation from "../pages/EmailConfirmation";
 
 const router = createBrowserRouter([
   {
@@ -77,6 +78,10 @@ const router = createBrowserRouter([
         <OrdersPage />
       </ProtectedRoute>
     ),
+  },
+  {
+    path: "/confirm-email",
+    element: <EmailConfirmation />,
   },
   {
     path: "*",
